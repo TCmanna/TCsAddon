@@ -5,11 +5,16 @@ import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.core.BlockPos
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.protocol.Packet
+import net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket
+import net.minecraft.resources.Identifier
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.AirItem
 import net.minecraft.world.item.Items
 import net.minecraft.world.phys.Vec3
+import java.util.Optional
 import java.util.regex.Pattern
 import kotlin.collections.firstOrNull
 import kotlin.math.floor
@@ -94,4 +99,16 @@ object Utils {
             )
         }
     }
+
+    fun Packet<*>.send() {
+        mc.connection?.send(this)
+    }
+
+    fun dialogueResponsePacket(npcId: String, responseKey: String) = ServerboundCustomClickActionPacket(
+        Identifier.parse("skyblock:dialogue_response"),
+        Optional.of(CompoundTag().apply {
+            putString("npcId", npcId)
+            putString("responseKey", responseKey)
+        })
+    )
 }

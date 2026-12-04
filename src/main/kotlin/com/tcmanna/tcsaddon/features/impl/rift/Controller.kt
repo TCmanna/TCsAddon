@@ -72,7 +72,7 @@ class HolyIceController(private val queue: TickActionQueue) {
         val player = mc.player ?: return false
         return getNearbyArmorStands(target).any {
                 val name = it.customName?.string ?: return@any false
-                name.contains("Spawned by") && name.contains(player.name.string)
+                name.contains("SLAYER BOSS") && name.contains(player.name.string)
             }
     }
 

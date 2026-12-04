@@ -15,6 +15,8 @@ import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.tcmanna.tcsaddon.events.TickEventStart
 import com.tcmanna.tcsaddon.utils.Utils
+import com.tcmanna.tcsaddon.utils.Utils.dialogueResponsePacket
+import com.tcmanna.tcsaddon.utils.Utils.send
 import net.kite.api.Kite
 import net.kite.api.skill.level.SkillLevel
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -39,7 +41,7 @@ object Auto4InARaw: Module(
             if (!fullAuto || !LocationUtils.isCurrentArea(Island.Rift)) return@on
 
             if (message == "Select an option: [Let's play again.] [I would like to do another trial.] ")
-                sendCommand("selectnpcoption wizardman r_1_1")
+                dialogueResponsePacket("wizardman", "r_1_1").send()
             if (message == "[NPC] Wizardman: Put on your new armor and speak to me.")
                 Utils.realRightClick()
         }

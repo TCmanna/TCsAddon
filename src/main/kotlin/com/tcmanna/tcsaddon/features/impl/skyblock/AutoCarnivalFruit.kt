@@ -17,6 +17,8 @@ import com.tcmanna.tcsaddon.utils.Animation
 import com.tcmanna.tcsaddon.utils.ControlSystem
 import com.tcmanna.tcsaddon.utils.RotationUtils.rotateSmoothly
 import com.tcmanna.tcsaddon.utils.Utils
+import com.tcmanna.tcsaddon.utils.Utils.dialogueResponsePacket
+import com.tcmanna.tcsaddon.utils.Utils.send
 import net.minecraft.core.BlockPos
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket
 import net.minecraft.world.phys.Vec3
@@ -94,7 +96,7 @@ object AutoCarnivalFruit: Module(
                 sendCommand = true
             }
             if (message.contains("[Aye sure do!]") && sendCommand) {
-                sendCommand("selectnpcoption carnival_pirateman r_2_1")
+                dialogueResponsePacket("carnival_pirateman", "r_2_1").send()
                 sendCommand = false
             }
         }

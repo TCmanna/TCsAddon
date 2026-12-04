@@ -12,6 +12,8 @@ import com.tcmanna.tcsaddon.utils.Animation
 import com.tcmanna.tcsaddon.utils.ControlSystem
 import com.tcmanna.tcsaddon.utils.RotationUtils.rotateSmoothly
 import com.tcmanna.tcsaddon.utils.Utils
+import com.tcmanna.tcsaddon.utils.Utils.dialogueResponsePacket
+import com.tcmanna.tcsaddon.utils.Utils.send
 import net.minecraft.core.BlockPos
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket
 import net.minecraft.world.entity.EquipmentSlot
@@ -95,7 +97,7 @@ object AutoCarnivalZombie : Module(
                 sendCommand = true
             }
             if (message.contains("[Sure thing, partner!]") && sendCommand) {
-                sendCommand("selectnpcoption carnival_cowboy r_2_1")
+                dialogueResponsePacket("carnival_cowboy", "r_2_1").send()
                 sendCommand = false
             }
         }

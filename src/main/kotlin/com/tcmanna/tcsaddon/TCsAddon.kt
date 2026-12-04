@@ -17,6 +17,7 @@ import com.tcmanna.tcsaddon.features.impl.nether.AutoCloseCannon
 import com.tcmanna.tcsaddon.features.impl.nether.AutoFillTap
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRend
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRotate
+import com.tcmanna.tcsaddon.features.impl.render.CancelPackDisabler
 import com.tcmanna.tcsaddon.features.impl.render.ChestESP
 import com.tcmanna.tcsaddon.features.impl.render.CorpseESP
 import com.tcmanna.tcsaddon.features.impl.render.DisablePranks
@@ -72,9 +73,10 @@ object TCsAddon : ClientModInitializer {
             ChestESP, CorpseESP, GoldenFishNotif, LittlefootESP,
             AutoBeachBall, VampireSlayer, LagTracker, DisablePranks,
             LeapMid, WheelLeapMenu, InputFix, HuntingHelper, AutoUbiksCube,
-            AutoFillTap, AutoRend, AutoRotate
+            AutoFillTap, AutoRend, AutoCloseCannon, AutoRotate
         )
         if (isSkyhanniLoaded) modules.add(AutoCarnivalFruit)
+        if (isPackDisablerLoaded) modules.add(CancelPackDisabler)
         if (hasKite) modules.add(Auto4InARaw)
 
         ModuleManager.registerModules(
@@ -105,4 +107,5 @@ object TCsAddon : ClientModInitializer {
     }
 
     private val isSkyhanniLoaded = FabricLoader.getInstance().isModLoaded("skyhanni")
+    private val isPackDisablerLoaded = FabricLoader.getInstance().isModLoaded("packdisabler")
 }

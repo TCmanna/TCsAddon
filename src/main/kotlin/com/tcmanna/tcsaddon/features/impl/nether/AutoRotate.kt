@@ -23,6 +23,7 @@ object AutoRotate: Module(
     name = "Auto Rotate",
     description = ""
 ) {
+    private val delay by NumberSetting("Delay", 2, 1, 10, 1, "How many delay to start rotate.", "tick")
     private val smooth by BooleanSetting("Smoothly", true, "")
     private val smoothSpeed by NumberSetting("Speed", 100f, 50f, 200f, 10f, "").withDependency { smooth }
 
@@ -36,7 +37,7 @@ object AutoRotate: Module(
             val level = mc.level ?: return@onReceive
 
             if (change.position.y == 6.0) {
-                schedule(2) {
+                schedule(delay) {
                     findKuudraBoss(level)?.let {
                         val yaw = player.yRot + getDirection(it)
 

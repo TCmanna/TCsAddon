@@ -1,11 +1,12 @@
 package com.tcmanna.tcsaddon.features.impl.fishing
 
-import com.odtheking.odin.events.TickEvent
+import com.odtheking.odin.events.MessageEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
-import com.tcmanna.tcsaddon.utils.ControlSystem
-import net.minecraft.world.phys.Vec3
+import net.minecraft.network.chat.ClickEvent
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.HoverEvent
 
 //nan
 object Debug : Module(
@@ -13,24 +14,40 @@ object Debug : Module(
     category = Category.custom("Fishing"),
     description = "Test."
 ) {
-
-    private val tpPos = Vec3(-96.5, 70.0, 37.5)
-    private val talkPos = Vec3(-100.5, 70.0, 39.5)
-
     init {
-//        on<TickEventStart> {
-//            ControlSystem.fullRelease()
-//            val player = mc.player?: return@on
-//            val level = mc.level?: return@on
-//
-//            val distance = player.distanceToSqr(talkPos)
-//            if (distance < 1.5) {
-//                ControlSystem.haltMovement()
-//                this@Debug.toggle()
-//                return@on
-//            }
-//            ControlSystem.setMovementToCoords(talkPos)
-//        }
+        on<MessageEvent.ModifyChat> {
+            component = component.addClickEventTooltips()
+        }
+    }
+
+    private fun Component.addClickEventTooltips(): Component {
+        val result = copy()
+
+        val tooltip = when (val clickEvent = result.style.clickEvent) {
+            is ClickEvent.RunCommand -> {
+                Component.literal(clickEvent.command)
+            }
+
+            is ClickEvent.Custom -> {
+                Component.literal("ID: ${clickEvent.id}")
+                    .append(Component.literal("\nPayload: ${clickEvent.payload.orElse(null) ?: "None"}"))
+            }
+
+            else -> null
+        }
+
+        if (tooltip != null) {
+            result.style = result.style.withHoverEvent(
+                HoverEvent.ShowText(tooltip)
+            )
+        }
+
+        result.siblings.indices.forEach { index ->
+            result.siblings[index] =
+                result.siblings[index].addClickEventTooltips()
+        }
+
+        return result
     }
 
     override fun onEnable() {

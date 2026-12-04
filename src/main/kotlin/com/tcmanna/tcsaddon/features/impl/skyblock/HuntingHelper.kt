@@ -24,12 +24,13 @@ import com.odtheking.odin.utils.render.drawWireFrameBox
 import com.odtheking.odin.utils.render.getStringWidth
 import com.odtheking.odin.utils.render.text
 import com.odtheking.odin.utils.renderBoundingBox
-import com.odtheking.odin.utils.sendCommand
 import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.odtheking.odin.utils.startsWithOneOf
 import com.tcmanna.tcsaddon.utils.Utils
+import com.tcmanna.tcsaddon.utils.Utils.dialogueResponsePacket
 import com.tcmanna.tcsaddon.utils.Utils.getEntityTextureString
+import com.tcmanna.tcsaddon.utils.Utils.send
 import com.tcmanna.tcsaddon.utils.Utils.toPos
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -214,15 +215,7 @@ object HuntingHelper: Module(
                 }
             }
             if (autoHideyho && message == "Select an option: [Sure] [No thanks...] ") {
-                val payload = CompoundTag().apply {
-                    putString("npcId", "hideyho")
-                    putString("responseKey", "r_4_1")
-                }
-                val packet = ServerboundCustomClickActionPacket(
-                    Identifier.parse("skyblock:dialogue_response"),
-                    Optional.of(payload)
-                )
-                mc.connection?.send(packet)
+                dialogueResponsePacket("hideyho", "r_4_1").send()
             }
         }
 

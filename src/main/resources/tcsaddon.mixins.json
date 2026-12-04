@@ -11,6 +11,7 @@
     "odin.MixinNVGRenderer",
     "odin.MixinShenanigans",
     "odinclient.MixinImportantFeature",
+    "packdisabler.MixinDynamicItemModels",
     "skyhanni.CarnivalFruitDiggingAccessor",
     "skyhanni.MixinGuessEntry",
     "skyhanni.MixinPreciseGuessBurrow",
