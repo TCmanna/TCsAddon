@@ -61,7 +61,6 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = rootProject.file("src/main/resources/tcsaddon.accesswidener")
     runConfigs.named("client") {
         generateRunConfig = true
         jvmArguments.addAll(

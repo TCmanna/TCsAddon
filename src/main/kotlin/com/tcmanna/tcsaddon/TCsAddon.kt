@@ -31,7 +31,6 @@ import com.tcmanna.tcsaddon.features.impl.skyblock.AutoCarnivalZombie
 import com.tcmanna.tcsaddon.features.impl.skyblock.AutoFusion
 import com.tcmanna.tcsaddon.features.impl.skyblock.FixSHDiana
 import com.tcmanna.tcsaddon.features.impl.skyblock.HuntingHelper
-import com.tcmanna.tcsaddon.features.impl.skyblock.InputFix
 import com.tcmanna.tcsaddon.features.impl.skyblock.LeftClicker
 import com.tcmanna.tcsaddon.utils.RotationUtils
 import net.fabricmc.api.ClientModInitializer
@@ -70,7 +69,7 @@ object TCsAddon : ClientModInitializer {
             AutoCarnivalZombie, NameTag, HideEntity, AutoFusion,
             ChestESP, CorpseESP, GoldenFishNotif, LittlefootESP,
             AutoBeachBall, VampireSlayer, LagTracker, DisablePranks,
-            InputFix, HuntingHelper, AutoUbiksCube,
+            HuntingHelper, AutoUbiksCube,
             AutoFillTap, AutoRend, AutoCloseCannon, AutoRotate
         )
         if (isSkyhanniLoaded) modules.add(AutoCarnivalFruit)
