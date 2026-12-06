@@ -15,14 +15,6 @@ object Debug : Module(
     category = TCsAddon.Fishing,
     description = "Test."
 ) {
-    val clickGuiScale by NumberSetting(
-        "Click GUI Size",
-        0.5f,
-        0.1..1.0,
-        0.1,
-        desc = "GUI scale the Click GUI is drawn at, whatever the video setting says."
-    )
-
     init {
         on<MessageEvent.ModifyChat> {
             component = component.addClickEventTooltips()

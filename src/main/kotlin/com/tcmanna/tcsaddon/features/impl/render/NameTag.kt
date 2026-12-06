@@ -1,8 +1,8 @@
 package com.tcmanna.tcsaddon.features.impl.render
 
-import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.RenderExtractEvent
@@ -136,7 +136,7 @@ object NameTag : Module(
         pose.pushPose()
 
         pose.translate(x, y, z)
-        pose.mulPose(mc.entityRenderDispatcher.camera!!.rotation())
+        pose.rotate(mc.entityRenderDispatcher.camera!!.rotation())
 
         val dist = mc.cameraEntity!!.distanceTo(player)
         val finalScale = max(1f, dist * 0.1f) * scale * 0.025f

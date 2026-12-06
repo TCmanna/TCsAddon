@@ -14,6 +14,7 @@ import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.tcmanna.tcsaddon.events.TickEventStart
 import net.minecraft.core.BlockPos
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
@@ -63,7 +64,7 @@ object ChestESP: Module(
                     backDown = if (mc.options.keyAttack.isDown) 3 else 0
                     mc.options.keyAttack.isDown = false
                     mc.gameMode?.useItemOn(player, InteractionHand.MAIN_HAND, hit)
-                    if (!player.isCrouching) player.swing(InteractionHand.MAIN_HAND)
+                    if (!player.isCrouching) player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false)
                     lastClickTime = System.currentTimeMillis()
                     lastClickPos = blockPos
                 }

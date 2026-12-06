@@ -25,7 +25,7 @@ public abstract class MixinEntityRenderer<T extends Entity, S extends EntityRend
     }
 
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-    private void onRender(T entity, Frustum culler, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
+    private void onRender(T entity, Frustum culler, double camX, double camY, double camZ, float partialTicks, CallbackInfoReturnable<Boolean> cir) {
         if (HideEntity.INSTANCE.getEnabled()) cir.setReturnValue(false);
     }
 }

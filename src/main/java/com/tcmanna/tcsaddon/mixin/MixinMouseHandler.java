@@ -16,7 +16,7 @@ public class MixinMouseHandler {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void onMouseMove(long handle, double xpos, double ypos, CallbackInfo ci) {
+    private void onMouseMove(long handle, double xpos, double ypos, double xrel, double yrel, CallbackInfo ci) {
         if (checkShit(handle)) return;
         if (new MouseEvent.Move(xpos, ypos).postAndCatch()) ci.cancel();
     }

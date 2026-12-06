@@ -26,6 +26,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.decoration.ArmorStand
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.phys.AABB
@@ -285,12 +286,12 @@ object AutoSS: Module(
                 if (player.distanceToSqr(pos.center) > 25) return@rotateSmoothly
                 clickedButton = pos
                 AuraManager.interactBlock(pos)
-                player.swing(InteractionHand.MAIN_HAND)
+                player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false)
             }
         } else {
             clickedButton = pos
             AuraManager.interactBlock(pos)
-            player.swing(InteractionHand.MAIN_HAND)
+            player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false)
         }
     }
 

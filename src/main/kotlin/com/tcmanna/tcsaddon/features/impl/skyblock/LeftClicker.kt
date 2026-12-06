@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
-import org.lwjgl.glfw.GLFW
+import org.lwjgl.sdl.SDLMouse
 import java.util.Random
 import kotlin.math.roundToInt
 
@@ -46,8 +46,8 @@ object LeftClicker : Module(
 
             if (weaponOnly && !isPlayerHoldingWeapon()) return@on
 
-            val isDown = GLFW.glfwGetMouseButton(mc.window.handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS
-
+//            val isDown = GLFW.glfwGetMouseButton(mc.window.handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS
+            val isDown = SDLMouse.SDL_GetMouseState(null, null) and SDLMouse.SDL_BUTTON_LMASK != 0
             if (!isDown && !leftDown) {
                 mc.options.keyAttack.isDown = false
             }

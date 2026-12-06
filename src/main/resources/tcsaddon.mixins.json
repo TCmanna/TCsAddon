@@ -27,10 +27,8 @@
     "MixinClientLevel",
     "MixinEntityRenderer",
     "MixinMouseHandler",
-    "MixinTextInputManager",
     "accessors.KeyMappingAccessor",
     "accessors.MultiPlayerGameModeAccessor",
-    "odin.MixinClickGUI",
     "rei.HideREIRecipeWarning"
   ]
 }

@@ -146,8 +146,7 @@ object NoRotate: Feature("Prevents the server from snapping back your head when 
     }
 
     fun acceptTeleport(id: Int, x: Double, y: Double, z: Double, yaw: Float, pitch: Float) {
-        ServerboundAcceptTeleportationPacket(id).send()
-        ServerboundMovePlayerPacket.PosRot(x, y, z, yaw, pitch, false, false).send()
+        ServerboundAcceptTeleportationPacket(id, x, y, z, yaw, pitch).send()
     }
 }
 //#endif

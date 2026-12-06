@@ -47,11 +47,11 @@ dependencies {
     compileOnly("com.github.Noamm9:NoammAddons:1.3.6:cheat") {
         exclude(group = "me.owdding")
     }
-    compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.2.820")
+    compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.3.824")
 //    compileOnly("foo.starred:snowbird:011+26.1")
 //    compileOnly("com.tcmanna:odin-client:0.4.0-r2+26.2")
-    compileOnly("maven.modrinth:hXUBHwEO:IHTp3tEe") //packerdisabler
-    implementation("maven.modrinth:byNkmv5G:INaAZOMt") // skyhanni
+    compileOnly("maven.modrinth:hXUBHwEO:pepKbfO1") //packerdisabler
+    implementation("maven.modrinth:byNkmv5G:jSER7VNP") // skyhanni
     property("kite_version").let {
         implementation("io.github.tristan852:kite:$it")
         include("io.github.tristan852:kite:$it")
@@ -63,18 +63,16 @@ dependencies {
 loom {
     accessWidenerPath = rootProject.file("src/main/resources/tcsaddon.accesswidener")
     runConfigs.named("client") {
-        isIdeConfigGenerated = true
-        vmArgs.addAll(
-            arrayOf(
-                "-Dmixin.debug.export=true",
-                "-Ddevauth.enabled=true",
-                "-Ddevauth.account=main"
-            )
+        generateRunConfig = true
+        jvmArguments.addAll(
+            "-Dmixin.debug.export=true",
+            "-Ddevauth.enabled=true",
+            "-Ddevauth.account=main"
         )
     }
 
     runConfigs.named("server") {
-        isIdeConfigGenerated = false
+        generateRunConfig = false
     }
 }
 

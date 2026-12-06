@@ -8,7 +8,7 @@ import com.odtheking.odin.utils.alert
 import com.odtheking.odin.utils.handlers.schedule
 import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.utils.Utils
-import org.lwjgl.glfw.GLFW
+import org.lwjgl.sdl.SDLVideo
 
 object GoldenFishNotif: Module(
     name = "Golden Fish Notif",
@@ -27,8 +27,8 @@ object GoldenFishNotif: Module(
             if (message.trim() == TEXT) {
                 if (forceFocus) {
                     val handle = mc.window.handle()
-                    GLFW.glfwFocusWindow(handle)
-                    GLFW.glfwShowWindow(handle)
+                    SDLVideo.SDL_RaiseWindow(handle)
+                    SDLVideo.SDL_ShowWindow(handle)
                 }
 
                 alert("Golden Fish Spawned")

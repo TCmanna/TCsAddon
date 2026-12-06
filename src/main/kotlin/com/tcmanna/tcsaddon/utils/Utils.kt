@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.AirItem
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.phys.Vec3
 import java.util.Optional
 import java.util.regex.Pattern
@@ -37,7 +38,7 @@ object Utils {
         mc.execute {
             if (packetClick) {
                 mc.gameMode!!.useItem(player, InteractionHand.MAIN_HAND)
-                if (player.mainHandItem.item == Items.FISHING_ROD) player.swing(InteractionHand.MAIN_HAND)
+                if (player.mainHandItem.item == Items.FISHING_ROD) player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false)
             } else {
                 realRightClick()
             }

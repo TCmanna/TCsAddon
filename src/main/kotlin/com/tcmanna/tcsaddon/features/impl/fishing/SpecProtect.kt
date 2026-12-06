@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
-import org.lwjgl.glfw.GLFW
+import org.lwjgl.sdl.SDLVideo
 
 object SpecProtect : Module(
     name = "Spec Protect",
@@ -258,8 +258,8 @@ object SpecProtect : Module(
         modMessage("Reason: $reason", prefix = "§3SpecProt §8»§r ")
 
         val handle = mc.window.handle()
-        GLFW.glfwFocusWindow(handle)
-        GLFW.glfwShowWindow(handle)
+        SDLVideo.SDL_RaiseWindow(handle)
+        SDLVideo.SDL_ShowWindow(handle)
 
         StaffActionController.start(StaffActionController.randomSequence())
         return
