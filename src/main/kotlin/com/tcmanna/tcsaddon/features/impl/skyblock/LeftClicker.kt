@@ -2,7 +2,7 @@ package com.tcmanna.tcsaddon.features.impl.skyblock
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
-import com.odtheking.odin.events.RenderEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import net.minecraft.client.KeyMapping
@@ -24,9 +24,9 @@ object LeftClicker : Module(
 ) {
     private val weaponOnly by BooleanSetting("Weapon Only", true, desc = "Description.")
     private val breakBlocks by BooleanSetting("Break Block", false, desc = "Description.")
-    private val jitterLeft by NumberSetting("Jitter left", 0.0, 0.0, 3.0, 0.1, desc = "Description.")
-    private val cpsMin by NumberSetting("CPS Min", 9.0, 0.0, 20.0, 0.5, desc = "Description.")
-    private val cpsMax by NumberSetting("CPS Max", 13.0, 0.0, 20.0, 0.5, desc = "Description.")
+    private val jitterLeft by NumberSetting("Jitter left", 0.0, 0.0.. 3.0, 0.1, desc = "Description.")
+    private val cpsMin by NumberSetting("CPS Min", 9.0, 0.0.. 20.0, 0.5, desc = "Description.")
+    private val cpsMax by NumberSetting("CPS Max", 13.0, 0.0.. 20.0, 0.5, desc = "Description.")
 
     private var leftDown = false
     private var rand: Random? = null
@@ -39,9 +39,9 @@ object LeftClicker : Module(
     private var breakHeld = false
 
     init {
-        on<RenderEvent.Last> {
+        on<RenderExtractEvent> {
             if (mc.player == null) return@on
-            if (mc.screen != null && (mc.screen !is InventoryScreen) && (mc.screen !is ContainerScreen))
+            if (mc.gui.screen() != null && (mc.gui.screen() !is InventoryScreen) && (mc.gui.screen() !is ContainerScreen))
                 return@on
 
             if (weaponOnly && !isPlayerHoldingWeapon()) return@on

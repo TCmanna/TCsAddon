@@ -21,7 +21,7 @@ object AutoUbiksCube: Module(
     description = "Auto Steal",
     category = Category.SKYBLOCK
 ) {
-    private val clickDelay by NumberSetting("Click Delay", 5, 2, 20, 1, "", "tick")
+    private val clickDelay by NumberSetting("Click Delay", 5, 2.. 20, 1, "", "tick")
 
     private const val TITLE_NAME = "Split or Steal"
     private const val STEAL_NPC = "Playstyle: 100% SPLIT"
@@ -32,7 +32,7 @@ object AutoUbiksCube: Module(
     init {
         on<MessageEvent.Chat> {
             if (!LocationUtils.isCurrentArea(Island.Rift)) return@on
-            if (mc.screen !is AbstractContainerScreen<*>) return@on
+            if (mc.gui.screen() !is AbstractContainerScreen<*>) return@on
             if (closeText.matches(message)) {
                 mc.player?.closeContainer()
             }
@@ -40,13 +40,13 @@ object AutoUbiksCube: Module(
 
         on<TickEventStart> {
             if (!LocationUtils.isCurrentArea(Island.Rift)) return@on
-            if (mc.screen !is AbstractContainerScreen<*>) return@on
-            val screen = mc.screen as AbstractContainerScreen<*>
+            if (mc.gui.screen() !is AbstractContainerScreen<*>) return@on
+            val screen = mc.gui.screen() as AbstractContainerScreen<*>
             if (screen.title.string.noControlCodes != TITLE_NAME) return@on
 
             val npcHead = screen.menu.slots[43].item
             if (npcHead.isEmpty) return@on
-            val splitPane = screen.menu.slots[15].item.item == Items.RED_STAINED_GLASS_PANE
+            val splitPane = screen.menu.slots[15].item.item == Items.STAINED_GLASS_PANE.red
             val matchedNPC = npcHead.getTooltipLines(Item.TooltipContext.EMPTY, mc.player, TooltipFlag.NORMAL).any {
                 it.string.noControlCodes == STEAL_NPC
             }

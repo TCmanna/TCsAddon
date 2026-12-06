@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.features.impl.nether
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.MessageEvent
@@ -14,7 +14,7 @@ object AutoFillTap: Module(
     name = "Auto Fill Tap",
     description = "Auto GFS toxic arrow when kuudra stun."
 ) {
-    private val amount by NumberSetting("Amount", 16, 1, 64, 1, "")
+    private val amount by NumberSetting("Amount", 16, 1.. 64, 1, "")
     private val twilightFill by BooleanSetting("Twilight Fill", false, "Auto GFS Twilight Arrow Poison after build.")
     private val preFireFill by BooleanSetting("PreFire Fill", true, "Auto GFS Toxic Arrow Poison after build.").withDependency { !twilightFill }
     private val stunFill by BooleanSetting("Stun Fill", true, "Auto GFS Toxic Arrow Poison when stunned.")

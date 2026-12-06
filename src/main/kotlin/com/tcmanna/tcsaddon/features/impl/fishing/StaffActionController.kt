@@ -143,7 +143,7 @@ object StaffActionController {
 
         Step(20,
             onStart = {
-                if (mc.screen is AbstractContainerScreen<*>) {
+                if (mc.gui.screen() is AbstractContainerScreen<*>) {
                     mc.player?.closeContainer()
                 }
             },
@@ -211,7 +211,7 @@ object StaffActionController {
         Step(20),
         Step(10,
             onStart = {
-                if (mc.screen is AbstractContainerScreen<*>) {
+                if (mc.gui.screen() is AbstractContainerScreen<*>) {
                     mc.player?.closeContainer()
                 }
             },
@@ -257,7 +257,7 @@ object StaffActionController {
     fun seqBackwards() = Sequence(listOf(
         Step(10),
         Step(10, onStart = {
-            if (mc.screen is AbstractContainerScreen<*>) {
+            if (mc.gui.screen() is AbstractContainerScreen<*>) {
                 mc.player?.closeContainer()
             }
         }),

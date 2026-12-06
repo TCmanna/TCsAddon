@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.events.core
 
-import com.odtheking.odin.events.RenderEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.utils.skyblock.LocationUtils
@@ -53,7 +53,7 @@ object FishingEventDispatcher {
             }
         }
 
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (mc.player == null || mc.level == null) return@on
             if (!isEnabled()) return@on
 

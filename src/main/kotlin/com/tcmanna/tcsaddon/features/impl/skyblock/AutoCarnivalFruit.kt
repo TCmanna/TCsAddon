@@ -29,7 +29,7 @@ object AutoCarnivalFruit: Module(
 ) {
     private val noti by BooleanSetting("Request SkyHanni Guesses", false, "")
     private val autoRestart by BooleanSetting("Auto Restart", false, "")
-    private val rotateSpeed by NumberSetting("Rotate Speed", 120f, 50f, 200f, 10f, "", "ms")
+    private val rotateSpeed by NumberSetting("Rotate Speed", 120f, 50.. 200, 10f, "", "ms")
 
     private val endTpPos = Vec3(-105.5, 73.0, 30.5)
     private val startTpPos = Vec3(-106.5, 73.0, 24.5)

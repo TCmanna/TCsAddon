@@ -9,6 +9,7 @@ import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.clickSlot
 import com.odtheking.odin.utils.noControlCodes
 import com.odtheking.odin.utils.sendCommand
+import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.events.ClientModMessage
 import com.tcmanna.tcsaddon.events.TickEventStart
 import com.tcmanna.tcsaddon.utils.TickAction
@@ -18,12 +19,12 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 object FarmingSwap : Module(
     name = "Farming Swap",
     description = "",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
 ) {
     private val timeSwap by BooleanSetting("Time Swap", false, "")
-    private val pestSetSlot by NumberSetting("Pest Set Slot", 1, 1, 12, 1, "")
-    private val farmingSetSlot by NumberSetting("Farming Set Slot", 4, 1, 12, 1, "")
-    private val actionDelay by NumberSetting("Action Delay", 2, 1, 20, 1, "", "tick")
+    private val pestSetSlot by NumberSetting("Pest Set Slot", 1, 1.. 12, 1, "")
+    private val farmingSetSlot by NumberSetting("Farming Set Slot", 4, 1.. 12, 1, "")
+    private val actionDelay by NumberSetting("Action Delay", 2, 1.. 20, 1, "", "tick")
 
     private var action: TickAction = WaitingAction
     private var tickDelay = 0
@@ -135,7 +136,7 @@ object FarmingSwap : Module(
                 }
 
                 Step.CLOSE -> {
-                    if (mc.screen is AbstractContainerScreen<*>) {
+                    if (mc.gui.screen() is AbstractContainerScreen<*>) {
                         tickDelay = actionDelay
                         mc.player?.closeContainer()
                         step = Step.DONE
@@ -242,7 +243,7 @@ object FarmingSwap : Module(
                 }
 
                 Step.CLOSE -> {
-                    if (mc.screen is AbstractContainerScreen<*>) {
+                    if (mc.gui.screen() is AbstractContainerScreen<*>) {
                         tickDelay = actionDelay
                         mc.player?.closeContainer()
                         step = Step.BACK_FARMING
@@ -250,7 +251,7 @@ object FarmingSwap : Module(
                 }
 
                 Step.BACK_FARMING -> {
-                    if (mc.screen == null) {
+                    if (mc.gui.screen() == null) {
                         Farming.onKeybind()
                         step = Step.DONE
                     }

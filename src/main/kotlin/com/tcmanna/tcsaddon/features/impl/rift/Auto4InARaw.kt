@@ -59,7 +59,7 @@ object Auto4InARaw: Module(
                 }
                 if (titleText.startsWith("Wizardman Trials")) {
                     clickQueue.add {
-                        if (mc.screen is AbstractContainerScreen<*>) {
+                        if (mc.gui.screen() is AbstractContainerScreen<*>) {
                             mc.player?.clickSlot(15, 0, ContainerInput.PICKUP)
                         }
                     }
@@ -94,7 +94,7 @@ object Auto4InARaw: Module(
                     val solverMove = solver.skilledMove(SkillLevel.PERFECT)
                     solver.playMove(solverMove)
                     clickQueue.add {
-                        if (mc.screen is AbstractContainerScreen<*>) {
+                        if (mc.gui.screen() is AbstractContainerScreen<*>) {
                             mc.player?.clickSlot(solverMove, 0, ContainerInput.PICKUP)
                         }
                     }

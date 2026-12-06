@@ -15,7 +15,7 @@ object AutoFusion: Module(
     name = "Auto Fusion",
     description = "Auto Fusion"
 ) {
-    val delay by NumberSetting("Click Delay", 200L, 100L, 500L, 10L, unit = "ms", desc = "")
+    val delay by NumberSetting("Click Delay", 200L, 100.. 500, 10L, unit = "ms", desc = "")
 
     val fusionBox = "Fusion Box"
     val confirm = "Confirm Fusion"
@@ -36,8 +36,8 @@ object AutoFusion: Module(
             if (!shouldClick) return@on
             if (clickDelay > System.currentTimeMillis()) return@on
 
-            if (mc.screen is AbstractContainerScreen<*>) {
-                val screen = mc.screen as AbstractContainerScreen<*>
+            if (mc.gui.screen() is AbstractContainerScreen<*>) {
+                val screen = mc.gui.screen() as AbstractContainerScreen<*>
                 val windowName = screen.title.string.noControlCodes
 
                 if (windowName.contains(fusionBox)) {

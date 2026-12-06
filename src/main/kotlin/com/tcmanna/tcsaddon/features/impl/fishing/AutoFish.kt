@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.features.impl.fishing
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.TickEvent
@@ -12,6 +12,7 @@ import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.render.textDim
 import com.odtheking.odin.utils.skyblock.LocationUtils
+import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.utils.Utils
 import com.tcmanna.tcsaddon.events.AutoFishingEvent
 import com.tcmanna.tcsaddon.events.FishingHookedEvent
@@ -26,17 +27,17 @@ import java.util.concurrent.TimeUnit
 
 object AutoFish : Module(
     name = "Auto Fish",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Auto Fishing."
 ) {
     val packetClick by BooleanSetting("Packet Click", true, "")
     private val slugfishMode by BooleanSetting("Slug Mode", false, "")
     private val withSlugPet by BooleanSetting("With Slug Pet", true, "").withDependency { slugfishMode }
-    private val reThrowCooldown by NumberSetting("ReThrow Time", 350L, 100L, 1000L, 50L, "")
+    private val reThrowCooldown by NumberSetting("ReThrow Time", 350L, 100.. 1000, 50L, "")
     private val stateCheck by BooleanSetting("State Check", true, "")
     private val hitCheck by BooleanSetting("Hit Check", true, "")
     private val skipPuddle by BooleanSetting("Skip PuddleJumper", false, "")
-    private val checkDelaySetting by NumberSetting("Check Delay", 8, 4, 20, 1, "Unit second.")
+    private val checkDelaySetting by NumberSetting("Check Delay", 8, 4.. 20, 1, "Unit second.")
     private val hud by HUD("Show Catch Time", "Display the time since the last catch.") {
         if ((lastTime <= 60000 && Utils.playerHoldFishRod(mc.player)) || it) {
             if (lastTime > 60000) lastTime = 60000

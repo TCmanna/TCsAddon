@@ -14,12 +14,16 @@ repositories {
         url = uri("$rootDir/libs")
     }
     mavenCentral()
+    google()
     maven("https://jitpack.io")
     maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
     maven("https://maven.architectury.dev")
     maven("https://api.modrinth.com/maven")
     maven("https://maven.starred.foo/releases")
     maven("https://maven.starred.foo/snapshots")
+    maven("https://maven.teamresourceful.com/repository/thatgravyboat/") {
+        content { includeGroup("me.owdding") }
+    }
 }
 
 dependencies {
@@ -32,7 +36,6 @@ dependencies {
     implementation("com.github.odtheking:Odin:${property("odin_version")}")
 
     implementation("com.github.stivais:Commodore:${property("commodore_version")}")
-
     property("minecraft_lwjgl_version").let { lwjglVersion ->
         implementation("org.lwjgl:lwjgl-nanovg:$lwjglVersion")
 
@@ -41,12 +44,14 @@ dependencies {
         }
     }
 
-    compileOnly("com.github.Noamm9:NoammAddons:1.2.3:cheat")
-    compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.1.819")
-    compileOnly("foo.starred:snowbird:011+26.1")
-    compileOnly("com.tcmanna:odin-client:0.3.4-r1+26.1")
-    compileOnly("maven.modrinth:hXUBHwEO:pIe6DFLA")
-    implementation("com.github.hannibal002.SkyHanni:26.1:7.48.0")
+    compileOnly("com.github.Noamm9:NoammAddons:1.3.6:cheat") {
+        exclude(group = "me.owdding")
+    }
+    compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.2.820")
+//    compileOnly("foo.starred:snowbird:011+26.1")
+//    compileOnly("com.tcmanna:odin-client:0.4.0-r2+26.2")
+    compileOnly("maven.modrinth:hXUBHwEO:IHTp3tEe") //packerdisabler
+    implementation("maven.modrinth:byNkmv5G:INaAZOMt") // skyhanni
     property("kite_version").let {
         implementation("io.github.tristan852:kite:$it")
         include("io.github.tristan852:kite:$it")
@@ -56,6 +61,7 @@ dependencies {
 }
 
 loom {
+    accessWidenerPath = rootProject.file("src/main/resources/tcsaddon.accesswidener")
     runConfigs.named("client") {
         isIdeConfigGenerated = true
         vmArgs.addAll(

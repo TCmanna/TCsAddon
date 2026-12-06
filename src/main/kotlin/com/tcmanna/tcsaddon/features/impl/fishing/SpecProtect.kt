@@ -1,13 +1,12 @@
 package com.tcmanna.tcsaddon.features.impl.fishing
 
 import com.odtheking.odin.clickgui.ClickGUI
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.*
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.events.core.onReceive
-import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.modMessage
 import com.odtheking.odin.utils.noControlCodes
@@ -31,7 +30,7 @@ import org.lwjgl.glfw.GLFW
 
 object SpecProtect : Module(
     name = "Spec Protect",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Protect your auto fishing when admin spec or other player."
 ) {
     private val packetMove by BooleanSetting("Packet Move", true, "")
@@ -40,26 +39,26 @@ object SpecProtect : Module(
     private val guiCheck by BooleanSetting("GUI Check", false, "")
 
     private val strictMode by BooleanSetting("Strict Mode", false, "")
-    private val strictModeDropdown by DropdownSetting("Strict Mode Setting").withDependency { strictMode }
+    private val strictModeDropdown by DropdownSetting("Strict Mode Setting", desc = "").withDependency { strictMode }
     private val positionCheck by BooleanSetting("Position Check", true, "").withDependency { strictModeDropdown && strictMode }
     private val rotationCheck by BooleanSetting("Rotation Check", true, "").withDependency { strictModeDropdown && strictMode }
     private val longCatchCheck by BooleanSetting("LongCatch Check", true, "").withDependency { strictModeDropdown && strictMode }
-    private val longCatchSetting by NumberSetting("LongCatch Threshold", 30L, 5L, 100L, 1, "", "sec").withDependency { strictModeDropdown && strictMode && longCatchCheck }
+    private val longCatchSetting by NumberSetting("LongCatch Threshold", 30L, 5.. 100, 1, "", "sec").withDependency { strictModeDropdown && strictMode && longCatchCheck }
 
-    private val playerClose by DropdownSetting("Player Close")
+    private val playerClose by DropdownSetting("Player Close", desc = "")
     private val playerCheck by BooleanSetting("Enable Close Check", true, "Use </tca friend> to add friend list.")
         .withDependency { playerClose }
-    private val closeRange by NumberSetting("Player Check Range", 5, 1, 20, 1, "")
+    private val closeRange by NumberSetting("Player Check Range", 5, 1.. 20, 1, "")
         .withDependency { playerClose && playerCheck }
     val whiteListPlayer by ListSetting("White List Player", mutableListOf<String>())
 
-    private val directMessage by DropdownSetting("Message Check")
+    private val directMessage by DropdownSetting("Message Check", desc = "")
     private val dmCheck by BooleanSetting("Enable DM Check", true, "")
         .withDependency { directMessage }
-    private val msgInfo by StringSetting("DM Msg Contains", desc = "Empty for any dm.")
+    private val msgInfo by StringSetting("DM Msg Contains", desc = "Empty for any dm.", placeholder = "")
         .withDependency { directMessage && dmCheck }
 
-    private val soundType by SelectorSetting("Sound Type", "Vanilla", listOf("Vanilla", "Meme"), "Select macro check alert sound.")
+    private val soundType by SelectorSetting("Sound Type", SoundType.Vanilla,  "Select macro check alert sound.", SoundType.entries)
 
     private var startVec : Vec3? = null
     private var startRot : Vec2? = null
@@ -124,8 +123,8 @@ object SpecProtect : Module(
                 }
             }
             if (guiCheck) {
-                if (mc.screen != null) {
-                    if (mc.screen !is InventoryScreen && mc.screen !is ChatScreen && mc.screen !is ClickGUI) {
+                if (mc.gui.screen() != null) {
+                    if (mc.gui.screen() !is InventoryScreen && mc.gui.screen() !is ChatScreen && mc.gui.screen() !is ClickGUI) {
                         triggerStaffCheck("GUI Change")
                         return@on
                     }
@@ -241,7 +240,7 @@ object SpecProtect : Module(
         if (AutoFish.enabled) AutoFish.onKeybind()
         this.toggle()
 
-        if (soundType == 1) {
+        if (soundType == SoundType.Meme) {
             mc.player?.let { mc.execute { playSoundAtPlayer(TCsAddon.soundEvent) }}
         }
         else {
@@ -264,5 +263,10 @@ object SpecProtect : Module(
 
         StaffActionController.start(StaffActionController.randomSequence())
         return
+    }
+
+    enum class SoundType {
+        Vanilla,
+        Meme
     }
 }

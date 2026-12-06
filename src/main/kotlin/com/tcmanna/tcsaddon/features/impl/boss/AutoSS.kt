@@ -1,17 +1,18 @@
 package com.tcmanna.tcsaddon.features.impl.boss
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.ActionSetting
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.clickgui.settings.impl.SelectorSetting
 import com.odtheking.odin.events.BlockUpdateEvent
 import com.odtheking.odin.events.PacketEvent
-import com.odtheking.odin.events.RenderEvent
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.MessageEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
+import com.odtheking.odin.utils.center
 import com.odtheking.odin.utils.modMessage
 import com.odtheking.odin.utils.noControlCodes
 import com.odtheking.odin.utils.sendCommand
@@ -38,10 +39,10 @@ object AutoSS: Module(
 ) {
     private val autoSkip by BooleanSetting("Auto Skip", true, "")
     private val auto by BooleanSetting("Enable Auto", true, "")
-    private val delay by NumberSetting("Delay", 360f, 50f, 500f, 10f, "Click delay", unit = "ms").withDependency { auto }
-    private val startDelay by NumberSetting("Start delay", 140, 50, 300, 1, "Delay between clicks when skipping a button.", unit = "ms").withDependency { auto }
+    private val delay by NumberSetting("Delay", 360f, 50..500, 10f, "Click delay", "ms").withDependency { auto }
+    private val startDelay by NumberSetting("Start delay", 140, 50..300, 1, "Delay between clicks when skipping a button.", unit = "ms").withDependency { auto }
     private val smoothRotate by BooleanSetting("Smooth rotate", true, "").withDependency { auto }
-    private val rotateStyle by SelectorSetting("Style", Animation.Style.EaseInOutQuint.name, Animation.Style.entries.map { it.name }.toList(), "").withDependency { smoothRotate }
+    private val rotateStyle by SelectorSetting("Style", Animation.Style.EaseInOutQuint, "", Animation.Style.entries).withDependency { smoothRotate }
 
     private val announceTime by BooleanSetting("Announce time", true, desc = "Announces device completion time in party chat")
     private val forceDevice by BooleanSetting("Force device", true, "")
@@ -115,7 +116,7 @@ object AutoSS: Module(
                         player.rotateSmoothly(
                             getDirection(buttonPos.randomVec),
                             duration = delay,
-                            style = Animation.Style.getFromIndex(rotateStyle)
+                            style = rotateStyle
                         )
                     }
                 }
@@ -158,7 +159,7 @@ object AutoSS: Module(
                             player.rotateSmoothly(
                                 getDirection(startButton.randomVec),
                                 duration = delay,
-                                style = Animation.Style.getFromIndex(rotateStyle)
+                                style = rotateStyle
                             ) {
                                 startTick = 9
                             }
@@ -212,7 +213,7 @@ object AutoSS: Module(
             }
         }
 
-        on<RenderEvent.Last> {
+        on<RenderExtractEvent> {
             val player = mc.player?: return@on
             if (player.distanceToSqr(startButton.center) > 1600) return@on
 
@@ -280,7 +281,7 @@ object AutoSS: Module(
 
         if (shouldSmooth) {
 
-            player.rotateSmoothly(getDirection(pos.randomVec), duration = d, style = Animation.Style.getFromIndex(rotateStyle)) {
+            player.rotateSmoothly(getDirection(pos.randomVec), duration = d, style = rotateStyle) {
                 if (player.distanceToSqr(pos.center) > 25) return@rotateSmoothly
                 clickedButton = pos
                 AuraManager.interactBlock(pos)

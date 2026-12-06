@@ -288,15 +288,7 @@ object Icant4 : Module(
     }
 
     private fun isTerracotta(block: Block?): Boolean {
-        return block == Blocks.TERRACOTTA || block == Blocks.RED_TERRACOTTA ||
-                block == Blocks.ORANGE_TERRACOTTA || block == Blocks.YELLOW_TERRACOTTA ||
-                block == Blocks.LIME_TERRACOTTA || block == Blocks.GREEN_TERRACOTTA ||
-                block == Blocks.CYAN_TERRACOTTA || block == Blocks.LIGHT_BLUE_TERRACOTTA ||
-                block == Blocks.BLUE_TERRACOTTA || block == Blocks.PURPLE_TERRACOTTA ||
-                block == Blocks.MAGENTA_TERRACOTTA || block == Blocks.PINK_TERRACOTTA ||
-                block == Blocks.WHITE_TERRACOTTA || block == Blocks.LIGHT_GRAY_TERRACOTTA ||
-                block == Blocks.GRAY_TERRACOTTA || block == Blocks.BLACK_TERRACOTTA ||
-                block == Blocks.BROWN_TERRACOTTA
+        return block == Blocks.TERRACOTTA || block == Blocks.DYED_TERRACOTTA
     }
 
     private fun calculateAim(position: BlockPos, index: Int, isTerminator: Boolean): FloatArray? {

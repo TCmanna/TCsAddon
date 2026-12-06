@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.features.impl.rift
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.PacketEvent
@@ -20,13 +20,13 @@ object VampireSlayer : Module(
     private val autoSneak by BooleanSetting("Auto Sneak", true, "")
     private val autoClick by BooleanSetting("Auto Click", true, "")
     val smoothRotate by BooleanSetting("Smooth Rotate", true, "").withDependency { autoClick }
-    val rotateSpeed by NumberSetting("Rotate Speed", 140f, 50f, 200f, 10f, "", "ms").withDependency { autoClick && smoothRotate }
+    val rotateSpeed by NumberSetting("Rotate Speed", 140f, 50.. 200, 10f, "", "ms").withDependency { autoClick && smoothRotate }
 
     private val autoHolyIce by BooleanSetting("Auto Holy Ice", true, "")
-    private val holyIceDelay by NumberSetting("Holy Ice Delay", 18, 1, 40, 1, "").withDependency { autoHolyIce }
+    private val holyIceDelay by NumberSetting("Holy Ice Delay", 18, 1.. 40, 1, "").withDependency { autoHolyIce }
 
     private val autoMelon by BooleanSetting("Healing Melon", true, "")
-    private val melonHealth by NumberSetting("Health", 7.0f, 1.0f, 20.0f, 0.5f, "").withDependency { autoMelon }
+    private val melonHealth by NumberSetting("Health", 7.0f, 1.0.. 20.0, 0.5f, "").withDependency { autoMelon }
 
     private val queue = TickActionQueue()
 

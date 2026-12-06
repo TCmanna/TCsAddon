@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.features.impl.render
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.features.Module
 import net.fabricmc.loader.api.FabricLoader

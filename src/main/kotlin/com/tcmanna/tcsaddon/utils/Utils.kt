@@ -20,7 +20,8 @@ import kotlin.collections.firstOrNull
 import kotlin.math.floor
 
 object Utils {
-    val mc = Minecraft.getInstance()
+    @JvmStatic
+    public val mc = Minecraft.getInstance()
     val formattingCodePattern: Pattern = Pattern.compile("(?i)" + '\u00a7'.toString() + "[0-9A-FK-OR]")
 
 
@@ -53,7 +54,7 @@ object Utils {
 
         if (player.containerMenu !== player.inventoryMenu) player.closeContainer()
 
-        else mc.setScreen(null)
+        else mc.gui.setScreen(null)
     }
 
     fun realRightClick() {

@@ -8,6 +8,7 @@ import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.skyblock.LocationUtils
+import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.utils.Utils
 import com.tcmanna.tcsaddon.events.AutoFishingEvent
 import net.minecraft.world.entity.monster.Endermite
@@ -15,14 +16,14 @@ import net.minecraft.world.entity.monster.Silverfish
 
 object KillWorm : Module(
     name = "kill Worm",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Auto Kill Worms."
 ) {
-    private val checkRange by NumberSetting("Check Range", 5, 1, 10, 1, "")
-    val weaponSlot by NumberSetting("Weapon Slot", 1, 1, 9, 1, "")
-    private val killThreshold by NumberSetting("Kill Threshold", 19, 1, 60, 1, "")
+    private val checkRange by NumberSetting("Check Range", 5, 1.. 10, 1, "")
+    val weaponSlot by NumberSetting("Weapon Slot", 1, 1.. 9, 1, "")
+    private val killThreshold by NumberSetting("Kill Threshold", 19, 1.. 60, 1, "")
     private val strictMode by BooleanSetting("Strict Mode", false, "")
-    private val KillDelay by NumberSetting("Kill Delay", 200L, 200L, 1500L, 100L, "")
+    private val KillDelay by NumberSetting("Kill Delay", 200L, 200.. 1500, 100L, "")
     val killWithHit by BooleanSetting("Kill With Hit", true, "Request [Auto Fish] State Check enabled.")
 
     var kill = false

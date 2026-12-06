@@ -7,16 +7,14 @@
   "mixins": [
     "MixinLevelChunk",
     "noammaddons.MixinAutoSessionIdStealer",
+    "noammaddons.MixinClassGraphInitializer",
     "odin.MixinDungeonClass",
-    "odin.MixinNVGRenderer",
     "odin.MixinShenanigans",
     "odinclient.MixinImportantFeature",
     "packdisabler.MixinDynamicItemModels",
     "skyhanni.CarnivalFruitDiggingAccessor",
     "skyhanni.MixinGuessEntry",
-    "skyhanni.MixinPreciseGuessBurrow",
-    "snowbird.MixinAbstractWords",
-    "snowbird.MixinDonatorSize"
+    "skyhanni.MixinPreciseGuessBurrow"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -32,6 +30,7 @@
     "MixinTextInputManager",
     "accessors.KeyMappingAccessor",
     "accessors.MultiPlayerGameModeAccessor",
+    "odin.MixinClickGUI",
     "rei.HideREIRecipeWarning"
   ]
 }

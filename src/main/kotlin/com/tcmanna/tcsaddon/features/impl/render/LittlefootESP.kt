@@ -1,12 +1,13 @@
 package com.tcmanna.tcsaddon.features.impl.render
 
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
-import com.odtheking.odin.events.RenderEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.addVec
+import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.render.drawTracer
 import com.odtheking.odin.utils.renderBoundingBox
@@ -41,12 +42,12 @@ object LittlefootESP: Module(
             littlefootList.addAll(filter)
         }
 
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (LocationUtils.currentArea != Island.Mineshaft) return@on
             if (littlefootList.isEmpty()) return@on
 
             littlefootList.forEach {
-                drawStyledBox(it.renderBoundingBox, color, 2, false)
+                drawStyledBox(it.renderBoundingBox, color, BoxStyle.FILLED_OUTLINE, false)
                 drawTracer(it.renderPos.addVec(y = it.bbHeight.toDouble() / 2), color, false)
             }
         }

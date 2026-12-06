@@ -1,9 +1,10 @@
 package com.tcmanna.tcsaddon.features.impl.fishing
 
+import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.MessageEvent
 import com.odtheking.odin.events.core.on
-import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
+import com.tcmanna.tcsaddon.TCsAddon
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
@@ -11,9 +12,17 @@ import net.minecraft.network.chat.HoverEvent
 //nan
 object Debug : Module(
     name = "Debug",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Test."
 ) {
+    val clickGuiScale by NumberSetting(
+        "Click GUI Size",
+        0.5f,
+        0.1..1.0,
+        0.1,
+        desc = "GUI scale the Click GUI is drawn at, whatever the video setting says."
+    )
+
     init {
         on<MessageEvent.ModifyChat> {
             component = component.addClickEventTooltips()

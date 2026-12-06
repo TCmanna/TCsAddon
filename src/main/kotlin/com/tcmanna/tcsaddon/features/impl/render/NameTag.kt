@@ -2,9 +2,10 @@ package com.tcmanna.tcsaddon.features.impl.render
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.PoseStack
+import com.mojang.blaze3d.vertex.VertexConsumer
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
-import com.odtheking.odin.events.RenderEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
@@ -16,7 +17,6 @@ import com.odtheking.odin.utils.renderY
 import com.odtheking.odin.utils.renderZ
 import com.tcmanna.tcsaddon.utils.Utils
 import net.minecraft.client.Camera
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
@@ -29,15 +29,15 @@ object NameTag : Module(
     description = "NameTags",
 ) {
 
-    private val scaleSetting by NumberSetting("Scale", 0.8, 0.1, 2.0, 0.1, "")
-    private val maxSetting by NumberSetting("MaxRender", 0.0, 0.0, 100.0, 1.0, "")
-    private val rangeSetting by NumberSetting("Range", 0.0, 0.0, 512.0, 1.0, "")
-    private val posAdjustment by NumberSetting("Pos Adjust", 0.0f, -5.0f, 5.0f, 0.1f, "")
+    private val scaleSetting by NumberSetting("Scale", 0.8, 0.1.. 2.0, 0.1, "")
+    private val maxSetting by NumberSetting("MaxRender", 0.0, 0.0.. 100.0, 1.0, "")
+    private val rangeSetting by NumberSetting("Range", 0.0, 0.0.. 512.0, 1.0, "")
+    private val posAdjustment by NumberSetting("Pos Adjust", 0.0f, -5.0.. 5.0, 0.1f, "")
 
-    private val r by NumberSetting("Red", 20.0, 0.0, 255.0, 5.0, "")
-    private val g by NumberSetting("Green", 20.0, 0.0, 255.0, 5.0, "")
-    private val b by NumberSetting("Blue", 20.0, 0.0, 255.0, 5.0, "")
-    private val a by NumberSetting("Alpha", 180.0, 0.0, 255.0, 5.0, "")
+    private val r by NumberSetting("Red", 20.0, 0.0.. 255.0, 5.0, "")
+    private val g by NumberSetting("Green", 20.0, 0.0.. 255.0, 5.0, "")
+    private val b by NumberSetting("Blue", 20.0, 0.0.. 255.0, 5.0, "")
+    private val a by NumberSetting("Alpha", 180.0, 0.0.. 255.0, 5.0, "")
 
     private val distanceSetting by BooleanSetting("Distance", false, "")
 
@@ -64,7 +64,7 @@ object NameTag : Module(
             }
         }
 
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             val scale = scaleSetting.toFloat()
 
             for (target in renderList) {
@@ -83,28 +83,23 @@ object NameTag : Module(
 
                 val renderText = "$name  ${getHealthColor(health)}$healthStr"
 
+                val poseStack = context.poseStack()
+                context.submitNodeCollector().submitCustomGeometry(poseStack, TestType) { pose, buffer ->
+                    val player = mc.player ?: return@submitCustomGeometry
+                    val camera = mc.gameRenderer.mainCamera()
+
+                    val scale = scaleSetting.toFloat()
+                    val color = ((a.toInt() shl 24) or
+                            (r.toInt() shl 16) or
+                            (g.toInt() shl 8) or
+                            b.toInt())
+
+                    renderBG(target, poseStack, buffer, camera, scale, color, renderText)
+                }
+
                 drawText(renderText, target.renderPos.addVec(y = target.bbHeight + 0.5 + posAdjustment), finalScale, false)
             }
 
-        }
-
-        on<RenderEvent.Last>(priority = 10) {
-            val player = mc.player ?: return@on
-            val camera = mc.gameRenderer.mainCamera
-            val pose = context.poseStack()
-            val buffer = context.bufferSource()
-
-            val scale = scaleSetting.toFloat()
-            val color = ((a.toInt() shl 24) or
-                    (r.toInt() shl 16) or
-                    (g.toInt() shl 8) or
-                    b.toInt())
-
-            for (target in renderList) {
-                renderBG(target, pose, buffer, camera, scale, color)
-            }
-
-            buffer.endBatch()
         }
 
     }
@@ -126,10 +121,11 @@ object NameTag : Module(
     private fun renderBG(
         player: Player,
         pose: PoseStack,
-        buffer: MultiBufferSource,
+        buffer: VertexConsumer,
         camera: Camera,
         scale: Float,
-        color: Int
+        color: Int,
+        renderText: String
     ) {
         val camPos = camera.position()
 
@@ -148,16 +144,6 @@ object NameTag : Module(
         pose.scale(-finalScale, -finalScale, finalScale)
 
         val font = mc.font
-        var name = player.displayName.string
-
-        if (distanceSetting) {
-            val dist = mc.player!!.distanceTo(player)
-            name = "%.2fm $name".format(dist)
-        }
-        val health = player.health + player.absorptionAmount
-        val healthStr = "%.1f".format(health)
-
-        val renderText = "$name  $healthStr"
 
         val width = font.width(Utils.getTextWithoutFormattingCodes(renderText)) / 2
 
@@ -167,14 +153,13 @@ object NameTag : Module(
 
     private fun drawBackground(
         pose: PoseStack,
-        buffer: MultiBufferSource,
+        buffer: VertexConsumer,
         left: Int,
         top: Int,
         right: Int,
         bottom: Int,
         color: Int
     ) {
-        val consumer = buffer.getBuffer(TestType)
 
         val a = (color shr 24 and 255) / 255f
         val r = (color shr 16 and 255) / 255f
@@ -183,11 +168,12 @@ object NameTag : Module(
 
         val matrix = pose.last().pose()
 
-        consumer.addVertex(matrix, left.toFloat(), bottom.toFloat(), 0f).setColor(r, g, b, a)
-        consumer.addVertex(matrix, right.toFloat(), bottom.toFloat(), 0f).setColor(r, g, b, a)
-        consumer.addVertex(matrix, right.toFloat(), top.toFloat(), 0f).setColor(r, g, b, a)
-        consumer.addVertex(matrix, left.toFloat(), top.toFloat(), 0f).setColor(r, g, b, a)
+        buffer.addVertex(matrix, left.toFloat(), bottom.toFloat(), 0f).setColor(r, g, b, a)
+        buffer.addVertex(matrix, right.toFloat(), bottom.toFloat(), 0f).setColor(r, g, b, a)
+        buffer.addVertex(matrix, right.toFloat(), top.toFloat(), 0f).setColor(r, g, b, a)
+        buffer.addVertex(matrix, left.toFloat(), top.toFloat(), 0f).setColor(r, g, b, a)
     }
+
     val TestPipeline: RenderPipeline = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
             .withLocation("pipeline/debug_quads")

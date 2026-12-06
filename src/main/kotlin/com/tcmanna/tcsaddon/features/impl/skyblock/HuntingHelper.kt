@@ -1,13 +1,13 @@
 package com.tcmanna.tcsaddon.features.impl.skyblock
 
 import com.odtheking.odin.OdinMod.scope
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.DropdownSetting
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.LocationChangeEvent
 import com.odtheking.odin.events.MessageEvent
-import com.odtheking.odin.events.RenderEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.ScreenEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
@@ -16,6 +16,7 @@ import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.addVec
+import com.odtheking.odin.utils.center
 import com.odtheking.odin.utils.itemId
 import com.odtheking.odin.utils.noControlCodes
 import com.odtheking.odin.utils.render.drawText
@@ -37,15 +38,15 @@ import kotlinx.coroutines.launch
 import net.minecraft.client.gui.screens.InBedChatScreen
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket
-import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.Display
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.ambient.Bat
+import net.minecraft.world.entity.animal.armadillo.Armadillo
 import net.minecraft.world.entity.animal.bee.Bee
+import net.minecraft.world.entity.animal.parrot.Parrot
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.entity.monster.Shulker
 import net.minecraft.world.entity.player.Player
@@ -53,7 +54,6 @@ import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Items
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import java.util.Optional
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -90,7 +90,7 @@ object HuntingHelper: Module(
         0 to 0
     }
 
-    private val esp by DropdownSetting("ESP")
+    private val esp by DropdownSetting("ESP", desc = "")
     private val sparklingESP by BooleanSetting("Sparkling ESP", true, "").withDependency { esp }
     private val hideonsunEsp by BooleanSetting("Hideonsun ESP", false, "Highlight Hideonsun.").withDependency { esp }
     private val pangolinEsp by BooleanSetting("Pangolin ESP", false, "Highlight Pangolin.").withDependency { esp }
@@ -102,7 +102,7 @@ object HuntingHelper: Module(
     private val floordropEsp by BooleanSetting("Floordrop ESP", false, "Highlight floordrop item in Safari.").withDependency { esp }
     private val hideyhoESP by BooleanSetting("Hideyho ESP", false, "Highlight and tracking Hideyho in Safari.").withDependency { esp }
 
-    private val automation by DropdownSetting("Automation")
+    private val automation by DropdownSetting("Automation", desc = "")
     private val autoReel by BooleanSetting("Auto Reel", false, "Auto right-click REEL armor stands when holding a Lasso.").withDependency { automation }
     private val autoGetup by BooleanSetting("Auto Getup", true, "").withDependency { automation }
     private val autoHideyho by BooleanSetting("Auto Hideyho", true, "").withDependency { automation }
@@ -129,7 +129,7 @@ object HuntingHelper: Module(
 
     data class HuntingMob(
         val name: String,
-        val type: EntityType<*>,
+        val type: Class<*>,
         val color: Color,
         val enabled: () -> Boolean,
         val area: Island? = null,
@@ -139,21 +139,21 @@ object HuntingHelper: Module(
     }
 
     private val huntingMobs = listOf(
-        HuntingMob("Hideonsun", EntityType.SHULKER, Colors.MINECRAFT_GOLD, { hideonsunEsp },
+        HuntingMob("Hideonsun", Shulker::class.java, Colors.MINECRAFT_GOLD, { hideonsunEsp },
             area = Island.TorrhusCanyon,
             extra = { val c = (it as Shulker).color; c == DyeColor.YELLOW || c == DyeColor.BROWN }),
-        HuntingMob("Hideonwall", EntityType.SHULKER, Colors.MINECRAFT_DARK_PURPLE, { hideonwallEsp },
+        HuntingMob("Hideonwall", Shulker::class.java, Colors.MINECRAFT_DARK_PURPLE, { hideonwallEsp },
             area = Island.Safari,
             extra = { (it as Shulker).color == DyeColor.PURPLE }),
-        HuntingMob("Hideonfloor", EntityType.SHULKER, Colors.MINECRAFT_DARK_GREEN, { hideonfloorEsp },
+        HuntingMob("Hideonfloor", Shulker::class.java, Colors.MINECRAFT_DARK_GREEN, { hideonfloorEsp },
             area = Island.Safari,
             extra = { (it as Shulker).color == DyeColor.GREEN }),
-        HuntingMob("Bloodbat", EntityType.BAT, Colors.MINECRAFT_RED, { bloodbatEsp },
+        HuntingMob("Bloodbat", Bat::class.java, Colors.MINECRAFT_RED, { bloodbatEsp },
             area = Island.Safari),
 
-        HuntingMob("Pangolin", EntityType.ARMADILLO, Color(0x9F5656), { pangolinEsp }),
-        HuntingMob("BeeHeemoth", EntityType.BEE, Color(0xFECE3E), { beeHeemothEsp }, extra = { (it as Bee).scale == 9.0f }),
-        HuntingMob("Blue Jay", EntityType.PARROT, Colors.MINECRAFT_BLUE, { blueJayEsp }, area = Island.TorrhusCanyon),
+        HuntingMob("Pangolin", Armadillo::class.java, Color(0x9F5656), { pangolinEsp }),
+        HuntingMob("BeeHeemoth", Bee::class.java, Color(0xFECE3E), { beeHeemothEsp }, extra = { (it as Bee).scale == 9.0f }),
+        HuntingMob("Blue Jay", Parrot::class.java, Colors.MINECRAFT_BLUE, { blueJayEsp }, area = Island.TorrhusCanyon),
     )
 
     private val hideyhoSkin = "3504f1f2327a5110e643bb8667082512815fa434a29ed37f4ca83bb16d2db533"
@@ -254,7 +254,7 @@ object HuntingHelper: Module(
             }
         }
 
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (!isHuntingArea()) return@on
 
             renderMobEsp(this)
@@ -274,7 +274,7 @@ object HuntingHelper: Module(
         super.onEnable()
     }
 
-    private fun renderMobEsp(event: RenderEvent.Extract) {
+    private fun renderMobEsp(event: RenderExtractEvent) {
         for (mob in huntingMobs) {
             if (!mob.enabled()) continue
             for (entity in mob.targets) {
@@ -283,7 +283,7 @@ object HuntingHelper: Module(
         }
     }
 
-    private fun renderHideyho(event: RenderEvent.Extract) {
+    private fun renderHideyho(event: RenderExtractEvent) {
         if (!hideyhoESP || hideyhoList.isEmpty()) return
         val area = SafariArea.getCurrentArea() ?: return
         if (area != SafariArea.Haunted) return
@@ -295,7 +295,7 @@ object HuntingHelper: Module(
         }
     }
 
-    private fun renderFloordropEsp(event: RenderEvent.Extract) {
+    private fun renderFloordropEsp(event: RenderExtractEvent) {
         if (!floordropEsp) return
         val area = SafariArea.getCurrentArea() ?: return
         if (area == SafariArea.Spawn) return
@@ -305,7 +305,7 @@ object HuntingHelper: Module(
         }
     }
 
-    private fun renderSparkling(event: RenderEvent.Extract) {
+    private fun renderSparkling(event: RenderExtractEvent) {
         if (!sparklingESP) return
         if (!LocationUtils.isCurrentArea(Island.Safari)) {
             sparklingParticles.clear()
@@ -353,7 +353,7 @@ object HuntingHelper: Module(
         for (entity in level.entitiesForRendering()) {
             if (!entity.isAlive) continue
             for (mob in activeMobs) {
-                if (entity.type == mob.type && mob.extra(entity)) mob.targets.add(entity)
+                if (entity.type::class.java == mob.type && mob.extra(entity)) mob.targets.add(entity)
             }
             if (entity is ArmorStand) {
                 val pureName = entity.displayName.string.noControlCodes

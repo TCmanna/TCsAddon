@@ -2,18 +2,17 @@ package com.tcmanna.tcsaddon.features.impl.fishing
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.events.MessageEvent
-import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
-import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.alert
 import com.odtheking.odin.utils.handlers.schedule
+import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.utils.Utils
 import org.lwjgl.glfw.GLFW
 
 object GoldenFishNotif: Module(
     name = "Golden Fish Notif",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "title."
 ) {
     val closeGui by BooleanSetting("Close GUI", true, "Auto close current GUI when spawned.")

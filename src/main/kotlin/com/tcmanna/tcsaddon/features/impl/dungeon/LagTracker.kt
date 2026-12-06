@@ -1,6 +1,6 @@
 package com.tcmanna.tcsaddon.features.impl.dungeon
 
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.DropdownSetting
 import com.odtheking.odin.clickgui.settings.impl.StringSetting
@@ -25,10 +25,10 @@ object LagTracker: Module(
 ) {
     private val sendLagToParty by BooleanSetting("Send Msg", true, "")
     private val sendPBToParty by BooleanSetting("Send PB", true, "")
-    private val customText by DropdownSetting("Custom Text")
-    private val customMsg by StringSetting("Custom Msg", "{time}s lost to lag.", desc = "{time} will be replace.").withDependency { customText }
-    private val customMinPbMsg by StringSetting("Custom Min PBMsg", " +MinPB {current}s -> {old}s", desc = "{current} and {old} will be replace.").withDependency { customText }
-    private val customMaxPbMsg by StringSetting("Custom Max PBMsg", " +MaxPB {current}s -> {old}s", desc = "{current} and {old} will be replace.").withDependency { customText }
+    private val customText by DropdownSetting("Custom Text", desc = "")
+    private val customMsg by StringSetting("Custom Msg", "{time}s lost to lag.", desc = "{time} will be replace.", placeholder = "").withDependency { customText }
+    private val customMinPbMsg by StringSetting("Custom Min PBMsg", " +MinPB {current}s -> {old}s", desc = "{current} and {old} will be replace.", placeholder = "").withDependency { customText }
+    private val customMaxPbMsg by StringSetting("Custom Max PBMsg", " +MaxPB {current}s -> {old}s", desc = "{current} and {old} will be replace.", placeholder = "").withDependency { customText }
 
     private val lagPBs = PersonalBest(this, "DungeonLag")
 

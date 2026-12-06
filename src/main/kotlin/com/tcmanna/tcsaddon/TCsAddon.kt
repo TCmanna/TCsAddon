@@ -2,16 +2,14 @@ package com.tcmanna.tcsaddon
 
 import com.odtheking.odin.config.ModuleConfig
 import com.odtheking.odin.events.core.EventBus
+import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.ModuleManager
-import com.odtheking.odin.utils.ui.rendering.Font
 import com.tcmanna.tcsaddon.commands.odinAddonCommand
 import com.tcmanna.tcsaddon.events.core.CustomEventDispatcher
 import com.tcmanna.tcsaddon.events.core.FishingEventDispatcher
 import com.tcmanna.tcsaddon.features.impl.boss.AutoSS
 import com.tcmanna.tcsaddon.features.impl.boss.Icant4
-import com.tcmanna.tcsaddon.features.impl.boss.LeapMid
 import com.tcmanna.tcsaddon.features.impl.dungeon.LagTracker
-import com.tcmanna.tcsaddon.features.impl.dungeon.WheelLeapMenu
 import com.tcmanna.tcsaddon.features.impl.fishing.*
 import com.tcmanna.tcsaddon.features.impl.nether.AutoCloseCannon
 import com.tcmanna.tcsaddon.features.impl.nether.AutoFillTap
@@ -42,15 +40,15 @@ import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvent
-import java.io.File
 
 object TCsAddon : ClientModInitializer {
 
     //from polar
     val sound = Identifier.fromNamespaceAndPath("tcsaddon", "tave_check")
     val soundEvent = SoundEvent.createVariableRangeEvent(sound)
-    @JvmStatic
-    val systemFont = loadMicrosoftYaHei()
+
+    val Fishing = Category.custom("Fishing", 1030, 10)
+    val debugUser = listOf("Paper_Flany", "MC_tianci", "TCmanna")
 
     override fun onInitializeClient() {
         println("Tcs Addon initialized!")
@@ -72,7 +70,7 @@ object TCsAddon : ClientModInitializer {
             AutoCarnivalZombie, NameTag, HideEntity, AutoFusion,
             ChestESP, CorpseESP, GoldenFishNotif, LittlefootESP,
             AutoBeachBall, VampireSlayer, LagTracker, DisablePranks,
-            LeapMid, WheelLeapMenu, InputFix, HuntingHelper, AutoUbiksCube,
+            InputFix, HuntingHelper, AutoUbiksCube,
             AutoFillTap, AutoRend, AutoCloseCannon, AutoRotate
         )
         if (isSkyhanniLoaded) modules.add(AutoCarnivalFruit)
@@ -82,15 +80,8 @@ object TCsAddon : ClientModInitializer {
         ModuleManager.registerModules(
             moduleConfig, *modules.toTypedArray()
         )
-        val debugUser = listOf("Paper_Flany", "MC_tianci", "TCmanna")
-        if (debugUser.contains(Minecraft.getInstance().gameProfile.name))
-            ModuleManager.registerModules(moduleConfig, Debug, Farming, FarmingSwap)
-    }
 
-    @JvmStatic
-    fun loadMicrosoftYaHei(): Font {
-        val fontFile = File(System.getenv("WINDIR"), "Fonts/msyh.ttc")
-        return Font("Microsoft YaHei", fontFile.inputStream())
+        if (isDebugUser()) ModuleManager.registerModules(moduleConfig, Debug, Farming, FarmingSwap)
     }
 
     private val hasKite = run {
@@ -104,6 +95,10 @@ object TCsAddon : ClientModInitializer {
         } catch (_: ClassNotFoundException) {
             false
         }
+    }
+
+    fun isDebugUser(): Boolean {
+        return debugUser.contains(Minecraft.getInstance().gameProfile.name)
     }
 
     private val isSkyhanniLoaded = FabricLoader.getInstance().isModLoaded("skyhanni")

@@ -1,12 +1,13 @@
 package com.tcmanna.tcsaddon.features.impl.render
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
-import com.odtheking.odin.events.RenderEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.LevelEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.noControlCodes
+import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.render.drawTracer
 import com.odtheking.odin.utils.renderBoundingBox
@@ -50,7 +51,7 @@ object CorpseESP: Module(
             }
         }
 
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (LocationUtils.currentArea != Island.Mineshaft) return@on
             val player = mc.player ?: return@on
             val level = mc.level ?: return@on
@@ -62,7 +63,7 @@ object CorpseESP: Module(
                 )
                 if (corpse != null && corpse.canShow() && !hidePos.any { hide -> hide == it.blockPosition() }) {
                     val color = com.odtheking.odin.utils.Color(corpse.color.rgb)
-                    drawStyledBox(it.renderBoundingBox, color, 2, false)
+                    drawStyledBox(it.renderBoundingBox, color, BoxStyle.FILLED_OUTLINE, false)
                     drawTracer(it.position(), color, false)
                 }
             }

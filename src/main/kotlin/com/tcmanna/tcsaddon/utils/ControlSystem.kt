@@ -175,7 +175,7 @@ object ControlSystem {
     }
 
     fun isGuiOpen(): Boolean {
-        return mc.screen != null &&
-                mc.screen !is ChatScreen
+        return mc.gui.screen() != null &&
+                mc.gui.screen() !is ChatScreen
     }
 }

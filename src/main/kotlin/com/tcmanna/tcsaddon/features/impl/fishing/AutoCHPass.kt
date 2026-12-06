@@ -5,10 +5,11 @@ import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.sendCommand
+import com.tcmanna.tcsaddon.TCsAddon
 
 object AutoCHPass : Module(
     name = "Auto CH Pass",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Auto buying Crystal Hollows pass."
 ) {
     init {

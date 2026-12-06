@@ -1,8 +1,8 @@
 package com.tcmanna.tcsaddon.utils
 
 import com.odtheking.odin.OdinMod.mc
-import com.odtheking.odin.events.RenderEvent
 import com.odtheking.odin.events.LevelEvent
+import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.tcmanna.tcsaddon.events.MouseEvent
 import net.minecraft.client.player.LocalPlayer
@@ -16,7 +16,7 @@ object RotationUtils {
     private var rotationTask: (LocalPlayer.() -> Boolean)? = null
 
     init {
-        on<RenderEvent.Last> {
+        on<RenderExtractEvent> {
             val player = mc.player ?: return@on
 
             while (rotationTask != null) {

@@ -23,7 +23,7 @@ object AutoBeachBall : Module(
 ) {
 
     private val holdShift by BooleanSetting("Hold Shift", true, "")
-    private val stopRange by NumberSetting("Stop Range", 0.2, 0.05, 1, 0.05, "")
+    private val stopRange by NumberSetting("Stop Range", 0.2, 0.05.. 1.0, 0.05, "")
 
     private enum class State {
         WAITING,

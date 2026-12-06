@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinTextInputManager {
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     void handleTick(CallbackInfo ci) {
-        if (Minecraft.getInstance().screen != null && InputFix.INSTANCE.getEnabled()) ci.cancel();
+        if (Minecraft.getInstance().gui.screen() != null && InputFix.INSTANCE.getEnabled()) ci.cancel();
     }
 
     @Inject(method = "setIMEInputMode", at = @At("HEAD"), cancellable = true)
     void handleSet(boolean value, CallbackInfo ci) {
-        if (Minecraft.getInstance().screen != null && InputFix.INSTANCE.getEnabled()) ci.cancel();
+        if (Minecraft.getInstance().gui.screen() != null && InputFix.INSTANCE.getEnabled()) ci.cancel();
     }
 }

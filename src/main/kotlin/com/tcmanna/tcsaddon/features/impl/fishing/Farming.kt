@@ -8,6 +8,7 @@ import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.sendCommand
 import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
+import com.tcmanna.tcsaddon.TCsAddon
 import com.tcmanna.tcsaddon.events.TickEventStart
 import com.tcmanna.tcsaddon.mixin.accessors.KeyMappingAccessor
 import net.minecraft.client.KeyMapping
@@ -16,11 +17,11 @@ import net.minecraft.core.BlockPos
 //nan
 object Farming : Module(
     name = "Farming",
-    category = Category.custom("Fishing"),
+    category = TCsAddon.Fishing,
     description = "Test."
 ) {
-    private val delaySetting by NumberSetting("delay", 0, 0, 20, 1, "", "tick")
-    private val cropType by SelectorSetting("Crop Type", "wheat", CropType.entries.map { it.cropName }.toList(), "")
+    private val delaySetting by NumberSetting("delay", 0, 0.. 20, 1, "", "tick")
+    private val cropType by SelectorSetting("Crop Type", CropType.Whale, "", CropType.entries)
 
     private var lastBlockPos: BlockPos? = null
     private var pendingAction: (() -> Unit)? = null
@@ -31,7 +32,7 @@ object Farming : Module(
             val player = mc.player?: return@on
             val level = mc.level?: return@on
 
-            mc.screen?.let {
+            mc.gui.screen()?.let {
                 onKeybind()
                 return@on
             }
@@ -62,7 +63,7 @@ object Farming : Module(
 
         lastBlockPos?.let { checkBlockPos(it)?.invoke() }
 
-        val type = CropType.entries[cropType]
+        val type = cropType
 
         jumpRotation(type.yw)
         if (type.holdW) mc.options.keyUp.isDown = true
@@ -79,7 +80,7 @@ object Farming : Module(
     }
 
     private fun checkBlockPos(blockPos: BlockPos): (() -> Unit)? {
-        val type = CropType.entries[cropType]
+        val type = cropType
         val walkList = type.walkList
 
         when {
