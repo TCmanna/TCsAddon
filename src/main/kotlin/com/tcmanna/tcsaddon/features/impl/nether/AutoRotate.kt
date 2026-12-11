@@ -33,6 +33,7 @@ object AutoRotate: Module(
     private val smooth by BooleanSetting("Smoothly", true, "")
     private val smoothSpeed by NumberSetting("Speed", 100f, 50.. 200, 10f, "").withDependency { smooth }
     private val autoPool by BooleanSetting("Auto Pool", false, "")
+    private val poolDelay by NumberSetting("Pool Delay", 0, 0..10, 1, "", "tick")
 
     private const val WAND = "HOLLOW_WAND"
 
@@ -49,6 +50,7 @@ object AutoRotate: Module(
             if (!enable) return@onReceive
             if (change.position.y == 6.0) {
                 enable = false
+                clickDelay = poolDelay
                 schedule(delay) {
                     findKuudraBoss(level)?.let {
                         val yaw = player.yRot + getDirection(it)
@@ -71,11 +73,13 @@ object AutoRotate: Module(
             }
 
             when(clickType) {
-                0 -> if (player.mainHandItem.itemId.contains(WAND)) {
+                0 -> {
                     clickType = 1
-                    mc.options.keyAttack.isDown = true
-                    KeyMapping.click((mc.options.keyAttack as KeyMappingAccessor).boundKey)
-                    clickDelay = 3
+                    if (player.mainHandItem.itemId.contains(WAND)) {
+                        mc.options.keyAttack.isDown = true
+                        KeyMapping.click((mc.options.keyAttack as KeyMappingAccessor).boundKey)
+                        clickDelay = 3
+                    }
                 }
 
                 1 -> {
