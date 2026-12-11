@@ -6,8 +6,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MixinLevelChunk",
+    "kontext.MixinAbstractTextReplacer",
+    "kontext.MixinDonatorEmblem",
+    "kontext.MixinDonatorSize",
     "noammaddons.MixinAutoSessionIdStealer",
-    "noammaddons.MixinClassGraphInitializer",
     "odin.MixinDungeonClass",
     "odin.MixinShenanigans",
     "odinclient.MixinImportantFeature",

@@ -15,6 +15,7 @@ import com.tcmanna.tcsaddon.features.impl.nether.AutoCloseCannon
 import com.tcmanna.tcsaddon.features.impl.nether.AutoFillTap
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRend
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRotate
+import com.tcmanna.tcsaddon.features.impl.nether.NoRotate
 import com.tcmanna.tcsaddon.features.impl.render.CancelPackDisabler
 import com.tcmanna.tcsaddon.features.impl.render.ChestESP
 import com.tcmanna.tcsaddon.features.impl.render.CorpseESP
@@ -32,6 +33,7 @@ import com.tcmanna.tcsaddon.features.impl.skyblock.AutoFusion
 import com.tcmanna.tcsaddon.features.impl.skyblock.FixSHDiana
 import com.tcmanna.tcsaddon.features.impl.skyblock.HuntingHelper
 import com.tcmanna.tcsaddon.features.impl.skyblock.LeftClicker
+import com.tcmanna.tcsaddon.features.impl.render.PackmasterTacker
 import com.tcmanna.tcsaddon.utils.RotationUtils
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
@@ -69,11 +71,12 @@ object TCsAddon : ClientModInitializer {
             AutoCarnivalZombie, NameTag, HideEntity, AutoFusion,
             ChestESP, CorpseESP, GoldenFishNotif, LittlefootESP,
             AutoBeachBall, VampireSlayer, LagTracker, DisablePranks,
-            HuntingHelper, AutoUbiksCube,
+            HuntingHelper, AutoUbiksCube, PackmasterTacker,
             AutoFillTap, AutoRend, AutoCloseCannon, AutoRotate
         )
         if (isSkyhanniLoaded) modules.add(AutoCarnivalFruit)
         if (isPackDisablerLoaded) modules.add(CancelPackDisabler)
+        if (isNoammAddonsLoaded) modules.add(NoRotate)
         if (hasKite) modules.add(Auto4InARaw)
 
         ModuleManager.registerModules(
@@ -100,6 +103,7 @@ object TCsAddon : ClientModInitializer {
         return debugUser.contains(Minecraft.getInstance().gameProfile.name)
     }
 
-    private val isSkyhanniLoaded = FabricLoader.getInstance().isModLoaded("skyhanni")
-    private val isPackDisablerLoaded = FabricLoader.getInstance().isModLoaded("packdisabler")
+    val isSkyhanniLoaded = FabricLoader.getInstance().isModLoaded("skyhanni")
+    val isPackDisablerLoaded = FabricLoader.getInstance().isModLoaded("packdisabler")
+    val isNoammAddonsLoaded = FabricLoader.getInstance().isModLoaded("noammaddons")
 }

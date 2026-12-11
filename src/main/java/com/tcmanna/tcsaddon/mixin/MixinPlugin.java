@@ -11,15 +11,14 @@ import java.util.Set;
 public class MixinPlugin implements IMixinConfigPlugin {
 
     private static boolean loaded;
-    private static boolean isAeriiLibraryPresent;
+    private static boolean isKontextPresent;
     private static boolean isOdinClientPresent;
     private static boolean isNAPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
         if (loaded) return;
-        isAeriiLibraryPresent = FabricLoader.getInstance().isModLoaded("aerii-library")
-                || FabricLoader.getInstance().isModLoaded("snowbird");
+        isKontextPresent = FabricLoader.getInstance().isModLoaded("kontext");
         isOdinClientPresent = FabricLoader.getInstance().isModLoaded("odin-client");
         isNAPresent = FabricLoader.getInstance().isModLoaded("noammaddons");
         loaded = true;
@@ -27,8 +26,8 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.startsWith("com.tcmanna.tcsaddon.mixin.snowbird")) {
-            return isAeriiLibraryPresent;
+        if (mixinClassName.startsWith("com.tcmanna.tcsaddon.mixin.kontext")) {
+            return isKontextPresent;
         }
         if (mixinClassName.startsWith("com.tcmanna.tcsaddon.mixin.odinclient")) {
             return isOdinClientPresent;

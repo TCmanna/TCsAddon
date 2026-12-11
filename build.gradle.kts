@@ -10,17 +10,26 @@ group = property("maven_group")!!
 version = property("mod_version")!!
 
 repositories {
-    maven {
-        url = uri("$rootDir/libs")
-    }
     mavenCentral()
     google()
-    maven("https://jitpack.io")
     maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
     maven("https://maven.architectury.dev")
-    maven("https://api.modrinth.com/maven")
-    maven("https://maven.starred.foo/releases")
-    maven("https://maven.starred.foo/snapshots")
+    maven {
+        url = uri("$rootDir/libs")
+        content { includeGroup("com.tcmanna") }
+    }
+    maven("https://jitpack.io") {
+        content { includeGroupByRegex("com\\.github(\\..*)?") }
+    }
+    maven("https://api.modrinth.com/maven") {
+        content { includeGroup("maven.modrinth") }
+    }
+    maven("https://maven.starred.foo/releases") {
+        content { includeGroup("foo.starred") }
+    }
+    maven("https://maven.starred.foo/snapshots") {
+        content { includeGroup("foo.starred") }
+    }
     maven("https://maven.teamresourceful.com/repository/thatgravyboat/") {
         content { includeGroup("me.owdding") }
     }
@@ -48,8 +57,9 @@ dependencies {
         exclude(group = "me.owdding")
     }
     compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.3.824")
-//    compileOnly("foo.starred:snowbird:011+26.1")
-//    compileOnly("com.tcmanna:odin-client:0.4.0-r2+26.2")
+    compileOnly("foo.starred:kontext:2026.10.10+26.3")
+    compileOnly("foo.starred:kommand:2026.09.2")
+    compileOnly("com.tcmanna:odin-client:0.4.0-r2+26.3")
     compileOnly("maven.modrinth:hXUBHwEO:pepKbfO1") //packerdisabler
     implementation("maven.modrinth:byNkmv5G:jSER7VNP") // skyhanni
     property("kite_version").let {
