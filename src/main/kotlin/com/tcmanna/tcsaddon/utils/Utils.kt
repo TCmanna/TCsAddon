@@ -1,5 +1,7 @@
 package com.tcmanna.tcsaddon.utils
 
+import com.odtheking.odin.utils.skyblock.Island
+import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.tcmanna.tcsaddon.mixin.accessors.KeyMappingAccessor
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
@@ -113,4 +115,7 @@ object Utils {
             putString("responseKey", responseKey)
         })
     )
+
+    fun LocationUtils.isCurrentArea(vararg areas: Island): Boolean =
+        currentArea == Island.SinglePlayer || areas.any { currentArea == it }
 }

@@ -24,7 +24,7 @@ object AutoRend: Module(
 ) {
     private val tuxeduSlot by NumberSetting("Tuxedu Slot", 1, 1.. 12, 1, "")
     private val actionDelay by NumberSetting("Action Delay", 2, 1.. 10, 1, "", "tick")
-    private val pullDelay by NumberSetting("Pull Delay", 10, 4.. 10, 2, "", "tick")
+    private val pullDelay by NumberSetting("Pull Delay", 10, 5.. 15, 1, "", "tick")
     private val throwRod by BooleanSetting("Throw Rod", true, "Should use rod swap.")
     private val gyroClick by BooleanSetting("Gyro Click", false, "Ice spray will be replaced.")
     private val enableMsg by BooleanSetting("Enable Message", false, "")

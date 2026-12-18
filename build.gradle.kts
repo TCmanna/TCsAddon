@@ -53,7 +53,7 @@ dependencies {
         }
     }
 
-    compileOnly("com.github.Noamm9:NoammAddons:1.3.6:cheat") {
+    compileOnly("com.github.Noamm9:NoammAddons:1.3.7:cheat") {
         exclude(group = "me.owdding")
     }
     compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:26.3.824")
@@ -62,6 +62,7 @@ dependencies {
     compileOnly("com.tcmanna:odin-client:0.4.0-r2+26.3")
     compileOnly("maven.modrinth:hXUBHwEO:pepKbfO1") //packerdisabler
     implementation("maven.modrinth:byNkmv5G:jSER7VNP") // skyhanni
+    compileOnly("maven.modrinth:RDr7Qmy0:dGZCzEqd") // iq addons
     property("kite_version").let {
         implementation("io.github.tristan852:kite:$it")
         include("io.github.tristan852:kite:$it")

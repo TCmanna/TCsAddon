@@ -23,33 +23,51 @@ import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.monster.cubemob.MagmaCube
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 
 
 object AutoRotate: Module(
     name = "Auto Rotate",
     description = ""
 ) {
+    private val stunRotate by BooleanSetting("Stun Rotate", true, "")
     private val delay by NumberSetting("Delay", 2, 1.. 10, 1, "How many delay to start rotate.", "tick")
     private val smooth by BooleanSetting("Smoothly", true, "")
     private val smoothSpeed by NumberSetting("Speed", 100f, 50.. 200, 10f, "").withDependency { smooth }
     private val autoPool by BooleanSetting("Auto Pool", false, "")
     private val poolDelay by NumberSetting("Pool Delay", 0, 0..10, 1, "", "tick")
 
+    private val stunPos = AABB(Vec3(-161.0, 49.0, -186.0), Vec3(-161.0, 49.0, -186.0)).inflate(2.0)
     private const val WAND = "HOLLOW_WAND"
 
     private var clickType = 0
     private var clickDelay = 0
 
-    private var enable = true
+    private var enableP5 = true
+    private var enableStun = true
+
+    fun getInKuudra() = LocationUtils.isCurrentArea(Island.Kuudra)
+
     init {
         onReceive<ClientboundPlayerPositionPacket> {
-            if (!LocationUtils.isCurrentArea(Island.Kuudra)) return@onReceive
+            if (!getInKuudra()) return@onReceive
             val player = mc.player ?: return@onReceive
             val level = mc.level ?: return@onReceive
 
-            if (!enable) return@onReceive
-            if (change.position.y == 6.0) {
-                enable = false
+
+            if (stunRotate && enableStun && stunPos.contains(change.position())) {
+                enableStun = false
+                val oldYaw = player.yRot
+                val oldPitch = player.xRot
+
+                schedule(1) {
+                    player.rotate(oldYaw, oldPitch)
+                }
+            }
+
+            if (enableP5 && change.position.y == 6.0) {
+                enableP5 = false
                 clickDelay = poolDelay
                 schedule(delay) {
                     findKuudraBoss(level)?.let {
@@ -57,14 +75,14 @@ object AutoRotate: Module(
 
                         if (smooth) player.rotateSmoothly(yaw, player.xRot, smoothSpeed, Animation.Style.EaseInOutQuint)
                         else player.rotate(yaw, player.xRot)
-                    }?: modMessage("not found")
+                    }?: modMessage("not found Kuudra")
                 }
             }
         }
 
         on<TickEventStart> {
             if (!autoPool) return@on
-            if (enable) return@on
+            if (enableP5) return@on
             val player = mc.player ?: return@on
 
             if (clickDelay > 0) {
@@ -91,7 +109,8 @@ object AutoRotate: Module(
         }
 
         on<LevelEvent.Load> {
-            enable = true
+            enableP5 = true
+            enableStun = true
             clickType = 0
             clickDelay = 0
         }
@@ -99,7 +118,8 @@ object AutoRotate: Module(
 
     override fun onDisable() {
         super.onDisable()
-        enable = true
+        enableP5 = true
+        enableStun = true
         clickType = 0
         clickDelay = 0
     }

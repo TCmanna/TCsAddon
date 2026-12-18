@@ -31,6 +31,7 @@ import com.odtheking.odin.utils.startsWithOneOf
 import com.tcmanna.tcsaddon.utils.Utils
 import com.tcmanna.tcsaddon.utils.Utils.dialogueResponsePacket
 import com.tcmanna.tcsaddon.utils.Utils.getEntityTextureString
+import com.tcmanna.tcsaddon.utils.Utils.isCurrentArea
 import com.tcmanna.tcsaddon.utils.Utils.send
 import com.tcmanna.tcsaddon.utils.Utils.toPos
 import kotlinx.coroutines.delay
@@ -61,9 +62,33 @@ object HuntingHelper: Module(
     name = "Hunting Helper",
     description = "Automation tools for creature hunting."
 ) {
-    private val safariUnique by HUD("Safari Unique Display", "") {
-        if (LocationUtils.isCurrentArea(Island.Safari) || it) {
-            if (currentUnique.isEmpty()) return@HUD 0 to 0
+    private val safariUnique by HUD("Safari Unique Display", "", example = {
+        if (currentUnique.isEmpty()) return@HUD 0 to 0
+        val width = currentUnique.maxOf { (area, nameList) ->
+            nameList.maxOfOrNull { name ->
+                getStringWidth(name)
+            } ?: 0
+        }
+        var i = 0
+        currentUnique.forEach { (area, nameList) ->
+            val color = when (area) {
+                "Cavern" -> Colors.MINECRAFT_GOLD
+                "Forest" -> Colors.MINECRAFT_DARK_GREEN
+                "Haunted" -> Colors.MINECRAFT_LIGHT_PURPLE
+                "Icy" -> Colors.MINECRAFT_AQUA
+                else -> Colors.WHITE
+            }
+            text(area, 0, i * 9, Colors.WHITE)
+            i++
+            nameList.forEach { name ->
+                text(name, 0, i * 9, color)
+                i++
+            }
+        }
+        return@HUD width to i * 9
+    }) {
+        if (LocationUtils.isCurrentArea(Island.Safari)) {
+            if (currentUnique.isEmpty()) return@HUD
             val width = currentUnique.maxOf { (area, nameList) ->
                 nameList.maxOfOrNull { name ->
                     getStringWidth(name)
@@ -85,9 +110,7 @@ object HuntingHelper: Module(
                     i++
                 }
             }
-            return@HUD width to i * 9
         }
-        0 to 0
     }
 
     private val esp by DropdownSetting("ESP", desc = "")

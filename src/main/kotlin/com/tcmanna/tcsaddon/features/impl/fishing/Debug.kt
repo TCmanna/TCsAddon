@@ -1,6 +1,5 @@
 package com.tcmanna.tcsaddon.features.impl.fishing
 
-import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.MessageEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
@@ -58,6 +57,5 @@ object Debug : Module(
     override fun onDisable() {
      super.onDisable()
     }
-
 
 }

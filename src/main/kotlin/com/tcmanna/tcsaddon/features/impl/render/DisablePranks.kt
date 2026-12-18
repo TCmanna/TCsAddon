@@ -12,18 +12,12 @@ object DisablePranks: Module(
     description = ":)"
 ) {
     val odinDungeon by BooleanSetting("Odin Dungeon", false, "")
-    val starredDonators by BooleanSetting("Starred Donators", true, "").withDependency { starredLoaded }
+    val starredDonators by BooleanSetting("Starred Donators", true, "").withDependency { TCsAddon.isStarredLoaded }
     val naRat by BooleanSetting("NA RAT", true, "").withDependency { TCsAddon.isNoammAddonsLoaded }
-
-    private var starredLoaded = false
-
-    init {
-        starredLoaded = FabricLoader.getInstance().isModLoaded("kontext")
-    }
 
     override fun onEnable() {
         starredDonators
         super.onEnable()
-        if (starredLoaded) DonatorTextReplacer.enabled.value = !starredDonators
+        if (TCsAddon.isStarredLoaded) DonatorTextReplacer.enabled.value = !starredDonators
     }
 }

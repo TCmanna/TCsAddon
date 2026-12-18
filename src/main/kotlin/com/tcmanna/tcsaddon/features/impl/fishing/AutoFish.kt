@@ -38,21 +38,32 @@ object AutoFish : Module(
     private val hitCheck by BooleanSetting("Hit Check", true, "")
     private val skipPuddle by BooleanSetting("Skip PuddleJumper", false, "")
     private val checkDelaySetting by NumberSetting("Check Delay", 8, 4.. 20, 1, "Unit second.")
-    private val hud by HUD("Show Catch Time", "Display the time since the last catch.") {
-        if ((lastTime <= 60000 && Utils.playerHoldFishRod(mc.player)) || it) {
+    private val hud by HUD("Show Catch Time", "Display the time since the last catch.", example = {
+        if (lastTime > 60000) lastTime = 60000
+        val seconds = lastTime / 1000
+        val stringWidth = mc.font.width(seconds.toString())
+
+        return@HUD textDim(
+            "$seconds/s",
+            0,
+            0,
+            Colors.WHITE,
+            false
+        )
+    }) {
+        if ((lastTime <= 60000 && Utils.playerHoldFishRod(mc.player))) {
             if (lastTime > 60000) lastTime = 60000
             val seconds = lastTime / 1000
             val stringWidth = mc.font.width(seconds.toString())
-
-            return@HUD textDim(
+            textDim(
                 "$seconds/s",
                 0,
                 0,
                 Colors.WHITE,
                 false
             )
+            return@HUD
         }
-        0 to 0
     }
 
 
