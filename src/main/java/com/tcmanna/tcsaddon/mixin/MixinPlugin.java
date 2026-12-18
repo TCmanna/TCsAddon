@@ -14,6 +14,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
     private static boolean isKontextPresent;
     private static boolean isOdinClientPresent;
     private static boolean isNAPresent;
+    private static boolean isIQPresent;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -21,6 +22,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         isKontextPresent = FabricLoader.getInstance().isModLoaded("kontext");
         isOdinClientPresent = FabricLoader.getInstance().isModLoaded("odin-client");
         isNAPresent = FabricLoader.getInstance().isModLoaded("noammaddons");
+        isIQPresent = FabricLoader.getInstance().isModLoaded("iqaddons");
         loaded = true;
     }
 
@@ -34,6 +36,9 @@ public class MixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith("com.tcmanna.tcsaddon.mixin.noammaddons")) {
             return isNAPresent;
+        }
+        if (mixinClassName.startsWith("com.tcmanna.tcsaddon.mixin.iqaddons")) {
+            return isIQPresent;
         }
         return true;
     }

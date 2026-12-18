@@ -1,21 +1,24 @@
 package com.tcmanna.tcsaddon
 
+import com.odtheking.odin.clickgui.ClickGUI
+import com.odtheking.odin.clickgui.ui.Panel
 import com.odtheking.odin.config.ModuleConfig
 import com.odtheking.odin.events.core.EventBus
 import com.odtheking.odin.features.Category
 import com.odtheking.odin.features.ModuleManager
+import com.odtheking.odin.features.impl.render.ClickGUIModule
 import com.tcmanna.tcsaddon.commands.odinAddonCommand
 import com.tcmanna.tcsaddon.events.core.CustomEventDispatcher
 import com.tcmanna.tcsaddon.events.core.FishingEventDispatcher
 import com.tcmanna.tcsaddon.features.impl.boss.AutoSS
 import com.tcmanna.tcsaddon.features.impl.boss.Icant4
 import com.tcmanna.tcsaddon.features.impl.dungeon.LagTracker
+import com.tcmanna.tcsaddon.features.impl.dungeon.NAWheelOffset
 import com.tcmanna.tcsaddon.features.impl.fishing.*
 import com.tcmanna.tcsaddon.features.impl.nether.AutoCloseCannon
 import com.tcmanna.tcsaddon.features.impl.nether.AutoFillTap
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRend
 import com.tcmanna.tcsaddon.features.impl.nether.AutoRotate
-import com.tcmanna.tcsaddon.features.impl.nether.NoRotate
 import com.tcmanna.tcsaddon.features.impl.render.CancelPackDisabler
 import com.tcmanna.tcsaddon.features.impl.render.ChestESP
 import com.tcmanna.tcsaddon.features.impl.render.CorpseESP
@@ -51,6 +54,14 @@ object TCsAddon : ClientModInitializer {
     val Fishing = Category.custom("Fishing", 1030, 10)
     val debugUser = listOf("Paper_Flany", "MC_tianci", "TCmanna")
 
+    val clickGUI: ClickGUI by lazy {
+        ClickGUI(Category.categories.values.mapNotNull { category ->
+            val modules = ModuleManager.modules.values.filter { it.category == category }.ifEmpty { return@mapNotNull null }
+            val data = ClickGUIModule.panelSetting.getOrPut(category.name) { ClickGUIModule.PanelData(category.x, category.y) }
+            Panel(category, modules, data)
+        })
+    }
+
     override fun onInitializeClient() {
         println("Tcs Addon initialized!")
         // Register commands by adding to the array
@@ -76,7 +87,7 @@ object TCsAddon : ClientModInitializer {
         )
         if (isSkyhanniLoaded) modules.add(AutoCarnivalFruit)
         if (isPackDisablerLoaded) modules.add(CancelPackDisabler)
-        if (isNoammAddonsLoaded) modules.add(NoRotate)
+        if (isNoammAddonsLoaded) modules.add(NAWheelOffset)
         if (hasKite) modules.add(Auto4InARaw)
 
         ModuleManager.registerModules(
@@ -106,4 +117,5 @@ object TCsAddon : ClientModInitializer {
     val isSkyhanniLoaded = FabricLoader.getInstance().isModLoaded("skyhanni")
     val isPackDisablerLoaded = FabricLoader.getInstance().isModLoaded("packdisabler")
     val isNoammAddonsLoaded = FabricLoader.getInstance().isModLoaded("noammaddons")
+    val isStarredLoaded = FabricLoader.getInstance().isModLoaded("kontext")
 }

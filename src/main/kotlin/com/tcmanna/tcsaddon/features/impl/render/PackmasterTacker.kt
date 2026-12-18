@@ -34,7 +34,7 @@ object PackmasterTacker : Module(
             val wolf = wolfBoss ?: return@on
 
             if (wolf.isAlive) {
-                if (tracer) drawTracer(wolf.renderBoundingBox.center, color.withAlpha(1f, true), false)
+                if (tracer) drawTracer(wolf.renderBoundingBox.center, color.withAlpha(1f), false)
                 drawStyledBox(wolf.renderBoundingBox, color, BoxStyle.FILLED_OUTLINE, false)
             }
         }
